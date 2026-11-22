@@ -111,7 +111,7 @@ const TEST_GROUPS = [
   { key: 'polish', label: 'Polish', color: C.stone, items: [
     ['bank-card-not-tappable', 'The bank card isn’t a button', 'The big outlined card was tapped first. Only the button below it works.', 'The whole card is tappable now.'],
     ['notification-count', 'Preview says 9, setup said 12', 'The lock-screen preview count didn’t match what Plot just found.', 'The preview now just says “About 2 minutes.”'],
-    ['overlapping-hulu-tips', 'Two tips for the same thing', '“Hulu comes with Spotify Student” and “Hulu Student” showed up side by side.', 'Each subscription shows up in one tip, and discounts say “Only you can see this.”'],
+    ['overlapping-hulu-tips', 'Two tips for the same thing', '“Hulu comes with Spotify Student” and “Hulu Student” showed up side by side.', 'Each subscription shows up in one tip, and discounts say “Stays on your phone.”'],
     ['trial-called-buried', 'A cancelled trial gets “buried”', 'Peacock was free, but the Graveyard and log treat it like a paid subscription.', 'Its stone says “Trial · never charged” and the log says “Cancelled the Peacock trial before it charged.”'],
     ['log-skips-check-in', 'The log skips the check-in', 'Rating 9 subscriptions was the most work, but the log only shows the burial.', 'Each check-in gets a line: “Checked in · 9 rated · 3 barely used.”'],
     ['charges-chart-flat', 'The charge chart is flat', 'Six equal bars with no amounts say nothing the price doesn’t.', 'It says “$6.99 every month,” and the bars get amounts when a price changes.'],
