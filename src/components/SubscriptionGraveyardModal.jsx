@@ -114,8 +114,8 @@ const TEST_GROUPS = [
     ['overlapping-hulu-tips', 'Two tips for the same thing', '“Hulu comes with Spotify Student” and “Hulu Student” showed up side by side.', 'Each subscription shows up in one tip, and discounts say “Only you can see this.”'],
     ['trial-called-buried', 'A cancelled trial gets “buried”', 'Peacock was free, but the Graveyard and log treat it like a paid subscription.', 'Its stone says “Trial · never charged” and the log says “Cancelled the Peacock trial before it charged.”'],
     ['log-skips-check-in', 'The log skips the check-in', 'Rating 9 subscriptions was the most work, but the log only shows the burial.', 'Each check-in gets a line: “Checked in · 9 rated · 3 barely used.”'],
-    ['charges-chart-flat', 'The charge chart is flat', 'Six equal bars with no amounts say nothing the price doesn’t.', 'It says “The same $6.99 every month for 6 months,” and the bars get amounts when a price changes.'],
-    [null, 'Small copy bits', '“Paramount +” breaks onto two lines, and “Plot already knows” can sound like Plot is watching.', 'Names shrink to fit on one line, the copy is “Plot won’t tell,” and “Never mind” stays after opening the cancel page.', 'Content'],
+    ['charges-chart-flat', 'The charge chart is flat', 'Six equal bars with no amounts say nothing the price doesn’t.', 'It says “$6.99 every month,” and the bars get amounts when a price changes.'],
+    [null, 'Small copy bits', '“Paramount +” breaks onto two lines, and “Plot already knows” can sound like Plot is watching.', 'Names shrink to fit on one line, the “Plot already knows” line is gone, and “Never mind” stays after opening the cancel page.', 'Content'],
   ] },
 ]
 const TEST_WORKED = [
@@ -507,7 +507,7 @@ export default function SubscriptionGraveyardModal({ onClose }) {
               </div>
             </div>
           </Reveal>
-          <p className="text-xs mt-4" style={{ fontFamily: MONO, color: C.stone }}>All 17 fixed on Nov 19 and live in the app. Up next: run the same five tasks with real people.</p>
+          <p className="text-xs mt-4" style={{ fontFamily: MONO, color: C.stone }}>All 17 fixed on Nov 19 and live in the app. On Nov 22 I took the icons off the Bury and Resurrect buttons and cut extra text from every screen. Up next: run the same five tasks with real people.</p>
         </div>
       </section>
 
