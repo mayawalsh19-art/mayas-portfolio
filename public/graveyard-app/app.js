@@ -1003,7 +1003,9 @@ const ACT={
    ========================================================================= */
 let cur={id:null,el:null,cleanup:null};
 const phone=$('#phone');
-function build(id){const sc=SCREENS[id];const el=document.createElement('section');el.className='screen'+(sc.night?' night':'');el.innerHTML=sc.render();return el;}
+// Pin a screen's bottom buttons (everything after its last spacer) to the bottom while the page scrolls.
+function dockActions(el){const c=el.querySelector(':scope > .content');if(!c||c.classList.contains('tabs'))return;const g=[...c.children].filter(x=>x.classList.contains('grow')).pop();if(!g)return;const after=[];for(let n=g.nextElementSibling;n;n=n.nextElementSibling)after.push(n);if(!after.some(x=>x.matches('.btn,button,a')||x.querySelector('.btn')))return;const bar=document.createElement('div');bar.className='actionbar';after.forEach(x=>bar.appendChild(x));c.appendChild(bar);}
+function build(id){const sc=SCREENS[id];const el=document.createElement('section');el.className='screen'+(sc.night?' night':'');el.innerHTML=sc.render();dockActions(el);return el;}
 function settlePill(el,animate){const pill=el.querySelector('.tabbar .pill');if(!pill)return;const set=()=>{pill.style.transform=`translateX(calc(${pill.dataset.to} * (100% + 4px)))`;};animate?requestAnimationFrame(()=>requestAnimationFrame(set)):set();}
 function go(id,anim='push'){if(!SCREENS[id])id='home';const sc=SCREENS[id];if(cur.cleanup)cur.cleanup();const el=build(id);const old=cur.el;
  el.classList.add('enter-'+anim);phone.appendChild(el);
