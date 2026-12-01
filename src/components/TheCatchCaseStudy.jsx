@@ -433,6 +433,7 @@ export default function TheCatchCaseStudy({ onClose, onPlay }) {
             </div>
           ))}
         </div>
+        <P>I designed the game, the cards and the phone screens, then built the scorekeeper app with Claude (an AI assistant).</P>
       </Section>
 
       <Gap />
