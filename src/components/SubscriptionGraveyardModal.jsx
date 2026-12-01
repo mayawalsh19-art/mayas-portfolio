@@ -65,29 +65,38 @@ const GAP = [
 ]
 
 const STEPS = [
-  ['/graveyard/screen-spot-the-ghosts.png', 'Find them', 'Link a bank and Plot finds everything you pay for every month. Free trials show up as ghosts, and add-ons sit inside the subscription they belong to.'],
+  ['/graveyard/screen-ghost-the-trials.png', 'Find them', 'Link a bank and Plot finds everything you pay for every month. Ghost the free trials you don’t want to keep. Add-ons and their trials sit inside the subscription they belong to.'],
   ['/graveyard/screen-check-in-swipe.png', 'Check in once a month', 'On the 1st, swipe through each subscription and say how much you used it. It takes about two minutes.'],
   ['/graveyard/screen-verdict.png', 'Get the verdict', 'Plot sorts everything into worth it, on thin ice and shall we, and adds up what burying the last group would save.'],
   ['/graveyard/screen-shall-we-sheet.png', 'Bury the ones you don’t use', 'Plot opens the service’s own cancel page, then asks if it worked before it digs a grave.'],
-  ['/graveyard/screen-cheaper-plans.png', 'Pay less for the rest', 'For what you keep, Plot finds cheaper ways to pay: student and teacher discounts, things you pay for twice, yearly plans, plans with ads and bundles. Tap Switch and it walks you through it.'],
-  ['/graveyard/screen-graveyard.png', 'Watch the savings', 'Every cancelled subscription gets a tombstone and counts toward what you’ve saved. Bring one back and it’s logged.'],
+  ['/graveyard/screen-notifications.png', 'Pay less for the rest', 'For what you keep, Plot finds cheaper ways to pay: student and teacher discounts, things you pay for twice, yearly plans, plans with ads and bundles. Tap Switch and it walks you through it. Deals wait behind the bell in Notifications.'],
+  ['/graveyard/screen-graveyard.png', 'Watch the savings', 'Every cancelled subscription gets a tombstone and counts toward what you’ve saved. The log sits in a tab right next to the tombstones.'],
 ]
 
 const STRIP = [
-  ['/graveyard/screen-dashboard.png', 'Dashboard'], ['/graveyard/screen-spot-the-ghosts.png', 'Spot the ghosts'], ['/graveyard/screen-discounts-and-deals.png', 'Any of these you?'],
-  ['/graveyard/screen-check-in-swipe.png', 'Check-in'], ['/graveyard/screen-verdict.png', 'The verdict'], ['/graveyard/screen-cheaper-plans.png', 'Cheaper plans'],
+  ['/graveyard/screen-dashboard.png', 'Dashboard'], ['/graveyard/screen-ghost-the-trials.png', 'Ghost the trials'], ['/graveyard/screen-discounts-and-deals.png', 'Any of these you?'],
+  ['/graveyard/screen-check-in-swipe.png', 'Check-in'], ['/graveyard/screen-verdict.png', 'The verdict'], ['/graveyard/screen-notifications.png', 'Notifications'],
   ['/graveyard/screen-switched.png', 'Switched'], ['/graveyard/screen-rest-in-peace-bats.png', 'Rest in peace'], ['/graveyard/screen-graveyard.png', 'The Graveyard'],
   ['/graveyard/screen-zombie-comeback.png', 'It’s back'], ['/graveyard/screen-the-log.png', 'The log'], ['/graveyard/screen-search-and-add.png', 'Search and add'],
 ]
 
 // Round two: what changed after using the working app every day
 const ROUND_TWO = [
-  ['/graveyard/screen-spot-the-ghosts.png', 'Free trials are ghosts', 'Toggles confused people, so trials became ghosts: tap anything that’s still free and it floats up with a countdown. Trials Plot finds in your bank are already ghosts.'],
+  ['/graveyard/screen-ghost-the-trials.png', 'Free trials are ghosts', 'Toggles confused people, so trials became ghosts: tap anything that’s still free and it floats up with a countdown. Trials Plot finds in your bank are already ghosts.'],
   ['/graveyard/screen-search-and-add.png', 'Search, plans and add-ons', 'Search 34 popular services, pick your actual plan, and add what you bought inside it, like a Starz channel in Amazon Prime. Anything else can still be added by hand.'],
-  ['/graveyard/screen-cheaper-plans.png', 'Cheaper plans, switched in the app', 'Tell Plot you’re a student, teacher or in the military and it checks your list. Every deal has a Switch button: Plot hands you to the service, asks if it worked, then updates the bill and counts what you saved.'],
+  ['/graveyard/screen-notifications.png', 'Cheaper plans, switched in the app', 'Tell Plot you’re a student, teacher or in the military and it checks your list. Every deal has a Switch button: Plot hands you to the service, asks if it worked, then updates the bill and counts what you saved.'],
   ['/graveyard/screen-zombie-comeback.png', 'The undead', 'Burying sends bats out of the grave, each service with its own effect: music notes for Spotify, falling boxes for Prime. Bring one back and a zombie in that service’s colors claws its way out.'],
 ]
 const SIMPLER = ['Onboarding went from nine screens to five', 'The dashboard shows one alert at a time', 'Lists, the Graveyard and the log fold up when they get long', 'Every screen got a brand touch: moons, cobwebs, candles, fences']
+
+// Round three: feedback on Dec 1, 2026 that the home screen was overwhelming, and a cleanup of the whole app
+const ROUND_THREE = [
+  ['/graveyard/screen-dashboard.png', 'A calmer dashboard', 'Feedback said the monthly check-in used the brand colors well but the home screen was overwhelming. Now every color means one thing: orange is act now, yellow is here and there, green is worth it or money saved. One slim alert bar, the check-in folded into the total card, and Plot on a little graveyard hill.'],
+  ['/graveyard/screen-notifications.png', 'Deals behind the bell', 'Cheaper plans moved off the dashboard and into Notifications. The bell shows how many there are, new ones get a tag, and Plot can send a phone alert when it finds one.'],
+  ['/graveyard/screen-the-log.png', 'The Graveyard and the log, together', 'The log became a tab inside the Graveyard, and Settings took its spot in the nav bar. One savings strip and one sort button replaced three rows of controls.'],
+  ['/graveyard/screen-ghost-the-trials.png', 'Ghost means goodbye', 'Ghosting a trial now means you’re dropping it before it charges. Trials you keep become paying, and add-ons and their trials sit inside the subscription they belong to.'],
+]
+const SIMPLER_3 = ['Around 50 lines of copy cut down', 'Add-ons and trials are added from each subscription', 'Nav bar: Home, Graveyard, Settings', 'Every change carried back into Figma']
 
 // User test 01: a first-time walk-through of the live app (Nov 18, 2026). Full board is in Figma, page "user tetsing".
 const T_IMG = n => `/graveyard/testing/test-${n}.jpg`
@@ -202,6 +211,7 @@ const PROCESS = [
   ['Final screens and prototype', 'Screens in Figma built from a shared component set, linked into a clickable prototype.'],
   ['A working app', 'I turned the design into an app you can add to a phone’s home screen, built with Claude (an AI assistant). It links to a pretend bank, so no real bank data is used, and its cancel buttons open each service’s real account page.'],
   ['Round two', 'Living with the app led to a second pass: ghosts for free trials, add-ons, search, discounts, switching to cheaper plans, burial and comeback animations, and a simpler onboarding. Every change went back into Figma, which now has 38 screens and the new components.'],
+  ['Round three', 'Feedback that the home screen was overwhelming led to a color and layout cleanup: colors that each mean one thing, deals moved into Notifications, the log folded into the Graveyard and shorter copy everywhere. Figma was updated to match.'],
   ['User testing', 'A first-time walk-through of the live app: five tasks, all finished, and 17 findings sorted into fix first, worth fixing and polish, each logged in Figma with a screenshot.'],
 ]
 
@@ -347,7 +357,7 @@ export default function SubscriptionGraveyardModal({ onClose }) {
           <Reveal delay={150} className="gy-fan relative h-[360px] md:h-[560px]">
             <Phone night src="/graveyard/screen-check-in-swipe.png" alt="Monthly check-in" className="gy-fan-l absolute w-[34%] md:w-[38%] left-[2%] top-[22%]" style={{ transform: 'rotate(-8deg)' }} />
             <Phone night src="/graveyard/screen-graveyard.png" alt="The Graveyard" className="gy-fan-r absolute w-[34%] md:w-[38%] right-[2%] top-[22%]" style={{ transform: 'rotate(8deg)' }} />
-            <Phone night src="/graveyard/screen-dashboard.png" alt="Dashboard: this month’s total, the check-in banner, a free trial warning and the subscription list" className="gy-fan-c absolute w-[38%] md:w-[42%] left-1/2 top-[6%] z-10" style={{ transform: 'translateX(-50%)' }} />
+            <Phone night src="/graveyard/screen-dashboard.png" alt="Dashboard: this month’s total with the check-in, a trial alert bar and the subscription list" className="gy-fan-c absolute w-[38%] md:w-[42%] left-1/2 top-[6%] z-10" style={{ transform: 'translateX(-50%)' }} />
           </Reveal>
         </div>
         <Ground />
@@ -509,6 +519,39 @@ export default function SubscriptionGraveyardModal({ onClose }) {
           </Reveal>
           <p className="text-xs mt-4" style={{ fontFamily: MONO, color: C.stone }}>All 17 fixed on Nov 19 and live in the app. On Nov 22 I took the icons off the Bury and Resurrect buttons and cut extra text from every screen. Up next: run the same five tasks with real people.</p>
         </div>
+      </section>
+
+      {/* Round three: feedback that the home screen was overwhelming */}
+      <section className="cs-container py-16 md:py-24">
+        <Reveal>
+          <Kicker>Round three</Kicker>
+          <H2>Then I calmed it down.</H2>
+          <Body className="cs-solo">Feedback on the app said the check-in used the brand colors well, but the home screen was a lot. So I gave every color one job, moved deals behind a bell, folded the log into the Graveyard and cut the copy down across every screen.</Body>
+        </Reveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mt-10">
+          {ROUND_THREE.map(([src, t, d], n) => (
+            <Reveal key={t} delay={n * 90}>
+              <div className="gy-card gy-lift h-full rounded-[24px] p-5 md:p-6 grid grid-cols-[38%_1fr] gap-5 items-center" style={{ background: n % 2 ? C.ink : C.paper, border: `2px solid ${C.ink}` }}>
+                <Phone night={!!(n % 2)} src={src} alt={t} className="w-full" />
+                <div>
+                  <h3 className="text-[22px] md:text-[26px] leading-tight mb-2" style={{ fontFamily: DISPLAY, color: n % 2 ? C.bone : C.ink }}>{t}</h3>
+                  <p className="text-sm md:text-base leading-relaxed" style={{ fontFamily: BODY, color: n % 2 ? BONE_TXT : INK_TXT }}>{d}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="mt-5 md:mt-6">
+          <div className="rounded-[24px] p-6 md:p-7 flex flex-col md:flex-row md:items-center gap-5" style={{ background: C.moss, border: `2px solid ${C.ink}` }}>
+            <div className="shrink-0" style={{ width: 84 }}><Plot mood="Content" size={84} /></div>
+            <div>
+              <p className="text-[13px] font-bold uppercase tracking-[0.08em] mb-2" style={{ fontFamily: MONO, color: C.dirt }}>And it got quieter</p>
+              <ul className="grid md:grid-cols-2 gap-x-8 gap-y-1.5">
+                {SIMPLER_3.map(x => <li key={x} className="text-sm md:text-base flex gap-2" style={{ fontFamily: BODY, color: C.ink }}><svg viewBox="0 0 24 24" width="16" height="16" className="shrink-0 mt-1" aria-hidden="true"><path d="M6 21V10a6 6 0 0 1 12 0v11z" fill={C.stone} stroke={C.ink} strokeWidth="2" strokeLinejoin="round" /></svg>{x}</li>)}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* Brand, built live */}
