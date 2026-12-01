@@ -590,3 +590,11 @@ div.trow:active{transform:none}
 .sub-addons .addrow,.addpair .addrow{background:var(--paper);border-color:var(--plum);color:var(--ink)}
 .subhead{display:flex;align-items:center;gap:10px}
 .subhead .logo-tile{width:34px;height:34px;border-radius:10px;font-size:16px;border:2px solid var(--ink)}
+
+/* New deals: the bell glows softly until you open Notifications */
+.bellbtn.glow{animation:bellGlow 2.4s ease-in-out infinite}
+.bellbtn.glow svg{animation:bellRing 2.4s ease-in-out infinite;transform-origin:50% 15%}
+@keyframes bellGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.0),0 0 10px 2px rgba(255,209,102,.55)}50%{box-shadow:0 0 0 6px rgba(255,209,102,.35),0 0 22px 8px rgba(255,209,102,.75)}}
+@keyframes bellRing{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(14deg)}82%{transform:rotate(-12deg)}88%{transform:rotate(8deg)}94%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.bellbtn.glow,.bellbtn.glow svg{animation:none}.bellbtn.glow{box-shadow:0 0 14px 4px rgba(255,209,102,.7)}}
+.calm .bellbtn.glow,.calm .bellbtn.glow svg{animation:none}.calm .bellbtn.glow{box-shadow:0 0 14px 4px rgba(255,209,102,.7)}
