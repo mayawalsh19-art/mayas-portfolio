@@ -209,7 +209,7 @@ const PROCESS = [
   ['Wireframes', 'Ten grayscale screens to test the flow before any color, from the dashboard to the resurrection log.'],
   ['Branding', 'Plot, the tombstone mascot, sets the tone: a little morbid, deadpan, never shaming. Four moods cover every state in the app.'],
   ['Final screens and prototype', 'Screens in Figma built from a shared component set, linked into a clickable prototype.'],
-  ['A working app', 'I turned the design into an app you can add to a phone’s home screen, built with Claude (an AI assistant). It links to a pretend bank, so no real bank data is used, and its cancel buttons open each service’s real account page.'],
+  ['A working app', 'I turned the design into an app you can add to a phone’s home screen. It links to a pretend bank, so no real bank data is used, and its cancel buttons open each service’s real account page.'],
   ['Round two', 'Living with the app led to a second pass: ghosts for free trials, add-ons, search, discounts, switching to cheaper plans, burial and comeback animations, and a simpler onboarding. Every change went back into Figma, which now has 38 screens and the new components.'],
   ['Round three', 'Feedback that the home screen was overwhelming led to a color and layout cleanup: colors that each mean one thing, deals moved into Notifications, the log folded into the Graveyard and shorter copy everywhere. Figma was updated to match.'],
   ['User testing', 'A first-time walk-through of the live app: five tasks, all finished, and 17 findings sorted into fix first, worth fixing and polish, each logged in Figma with a screenshot.'],
@@ -466,7 +466,7 @@ export default function SubscriptionGraveyardModal({ onClose }) {
             <Reveal>
               <Kicker night>User testing</Kicker>
               <H2 night>Then I tested it.</H2>
-              <Body night className="cs-solo">I had Claude (an AI assistant) go through the live app as a first-time user, on a phone-sized screen with the pretend bank. It got five tasks to finish and wrote down everywhere it hesitated, got lost or saw a number that didn’t add up. Every finding went onto a board in Figma with a screenshot. This was a first pass. Testing with classmates comes next.</Body>
+              <Body night className="cs-solo">The live app got a first-time walk-through on a phone-sized screen with the pretend bank: five tasks to finish, noting everywhere a new user would hesitate, get lost or see a number that didn’t add up. Every finding went onto a board in Figma with a screenshot. This was a first pass. Testing with classmates comes next.</Body>
             </Reveal>
             <Reveal delay={120}>
               <div className="grid grid-cols-2 gap-3">
