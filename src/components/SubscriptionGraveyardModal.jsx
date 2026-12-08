@@ -260,9 +260,10 @@ export default function SubscriptionGraveyardModal({ onClose }) {
       {/* The problem, with Plot's own deadpan */}
       <section className="cs-container py-16 md:py-24 grid md:grid-cols-[1.25fr_1fr] gap-10 md:gap-14 items-center">
         <Reveal>
-          <Kicker>The problem</Kicker>
-          <H2>Everyone tracks what you pay. Nobody asks if it was worth it.</H2>
-          <Body>Subscriptions are easy to start and easy to forget. Free trials turn into charges, and services you stopped using keep billing every month.</Body>
+          <Kicker>Why I made it</Kicker>
+          <H2>I kept paying for things I forgot about.</H2>
+          <Body>I sign up for subscriptions, forget about them and end up spending more money than I need to. I wanted one place to keep track of everything I pay for.</Body>
+          <Body className="mt-4">Now Plot does the remembering. Once a month it asks if each one was worth it, it warns me before a free trial charges, and it shows the money I kept by cancelling.</Body>
         </Reveal>
         <Reveal delay={120} as="figure" className="m-0">
           <div className="gy-card gy-lift rounded-[24px] p-6 md:p-7 relative" style={{ background: C.paper, border: `3px solid ${C.ink}` }}>
