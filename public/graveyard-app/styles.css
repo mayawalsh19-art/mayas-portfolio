@@ -579,6 +579,7 @@ div.trow:active{transform:none}
 .ckpill svg{width:14px;height:14px}
 .addrow{width:100%;padding:12px;border:1.5px dashed var(--stone);border-radius:18px;font-size:14px;font-weight:600;color:var(--plum)}
 .addpair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.addpair.one{grid-template-columns:1fr}
 .addpair .addrow{display:flex;align-items:center;justify-content:center;gap:6px}
 .addpair .addrow b{font-size:16px}
 .addpair .addrow svg{width:14px;height:auto}
