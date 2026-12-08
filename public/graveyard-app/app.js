@@ -667,7 +667,7 @@ deals:{render:()=>{const {total,best}=tipsTotal();const tips=best;const done=S.s
 
 /* ---------- everyday ---------- */
 home:{tab:'home',render:()=>{const h=new Date().getHours();const hi=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(S.profile.name?`, ${esc(S.profile.name)}`:'');const nBarely=S.subs.filter(s=>s.rating==='barely').length,nThin=S.subs.filter(s=>s.rating==='sometimes').length;
-  const list=[...S.subs].sort(S.prefs.sort==='price'?(a,b)=>b.price-a.price:(a,b)=>order[a.rating]-order[b.rating]||b.price-a.price);const due=!S.checkins[monthKey()];
+  const isBack=x=>x.back&&!x.rating?1:0;const list=[...S.subs].sort((a,b)=>isBack(b)-isBack(a)||(S.prefs.sort==='price'?b.price-a.price:order[a.rating]-order[b.rating]||b.price-a.price));const due=!S.checkins[monthKey()];
   const reminders=[...S.subs,...S.trials].filter(s=>s.remindAt&&parse(s.remindAt)<=parse(today()));const swRem=S.subs.filter(s=>s.switchRemind&&parse(s.switchRemind.at)<=parse(today()));
   // The one most urgent thing sits in a slim bar at the very top, so the dashboard never stacks alerts.
   const bar=(()=>{const soon=urgentTrial();const when=d=>d<=0?'today':d===1?'tomorrow':`in ${d} days`;
@@ -981,7 +981,7 @@ const ACT={
  rate(k){rate(k);},
  remindTonight(){toast('Plot will ask again tonight.');go('home','back');},
  startSwitch(id){const t=allTips().find(x=>x.id===id);if(!t||!t.sw)return;T.sw=t;T.pendingReturn=false;T.swReturn=cur.id==='discounts'?'discounts':cur.id==='deals'?'deals':cur.id==='sub'?'sub':cur.id==='savings'?'savings':'home';go('switchto');},
- leftForSwitch(){T.pendingReturn=true;setTimeout(()=>{if(cur.id==='switchto')rerender();},400);},
+ leftForSwitch(){T.pendingReturn=true;rememberReturn();setTimeout(()=>{if(cur.id==='switchto')rerender();},400);},
  confirmSwitch(){const v=parseFloat(($('#swPrice',cur.el)?.value||'').replace(/[^0-9.]/g,''));if(!(v>=0)||isNaN(v)){toast('Add the new price, like 6.99.');return;}
   const r=applySwitch(T.sw,v);if(!r)return;T.pendingReturn=false;T.swDone={...r,next:T.sw.sw.thenBury&&getSub(T.sw.sw.thenBury)?T.sw.sw.thenBury:null};T.flash=r.target.id;T.subId=r.target.id;go('switched','zoom');},
  switchLater(){const s=getSub(T.sw?.sw.subId);if(s){s.switchRemind={at:addDays(today(),3),tip:T.sw.id};save();}T.pendingReturn=false;toast('Plot will ask again in 3 days.');ACT.switchBack();},
@@ -1013,7 +1013,7 @@ const ACT={
  keepIt(){const id=T.target?.id;T.queue=[];if(T.fromVerdict){T.fromVerdict=false;if(id)(T.keptNow||=[]).push(id);toast('Kept for now.');go('verdict','back');return;}toast('Kept. Plot will ask again next month.');go('home','fade');},
  unkeep(id){T.keptNow=(T.keptNow||[]).filter(x=>x!==id);rerender();},
  undoRate(){if(rateLock)return;const u=(T.rateUndo||[]).pop();if(!u)return;const s=getSub(u.id);if(s){s.rating=u.rating;s.ratedAt=u.ratedAt;if(!u.rating)delete s.rating;save();}T.deckIndex=Math.max(0,T.deckIndex-1);const el=cur.el;const p=$('#prog',el),pt=$('#progTxt',el);if(p)p.style.width=(T.deckIndex/T.deck.length*100)+'%';if(pt)pt.textContent=`${T.deckIndex+1} of ${T.deck.length}`;const b=$('#undoRate',el);if(b)b.hidden=!T.rateUndo.length;drawCard(el);toast('Undone. Rate it again.');},
- leftForCancel(){T.pendingReturn=true;setTimeout(()=>{if(cur.id==='handoff')rerender();},400);},
+ leftForCancel(){T.pendingReturn=true;rememberReturn();setTimeout(()=>{if(cur.id==='handoff')rerender();},400);},
  neverMind(){T.queue=[];T.pendingReturn=false;toast('Nothing was cancelled.');if(T.fromVerdict){T.fromVerdict=false;go('verdict','back');return;}go('home','fade');},
  confirmBury(){doBury();T.pendingReturn=false;go('rip','zoom');},
  notYet(){const s=target();if(s){s.remindAt=remindFor(T.target.kind,s);save();}T.pendingReturn=false;go('reminder');},
@@ -1035,7 +1035,7 @@ const ACT={
  graveFilter(k){T.graveFilter=k;rerender();},
  logFilter(n){T.logFilter=n;rerender();},
  resurrect(id){const g=S.graves.find(x=>x.id===id);if(!g)return;T.reviveId=id;T.pendingReturn=false;go('rehandoff');},
- leftForResub(){T.pendingReturn=true;setTimeout(()=>{if(cur.id==='rehandoff')rerender();},400);},
+ leftForResub(){T.pendingReturn=true;rememberReturn();setTimeout(()=>{if(cur.id==='rehandoff')rerender();},400);},
  resubNotYet(){T.pendingReturn=false;toast('Still resting. Resurrect it any time.');T.tombId=T.reviveId;go('tomb','back');},
  resubNever(){T.pendingReturn=false;toast('Left in peace.');ACT.tab('graveyard');},
  confirmResurrect(){const g=S.graves.find(x=>x.id===T.reviveId);T.pendingReturn=false;if(!g){go('graveyard');return;}S.graves=S.graves.filter(x=>x!==g);const b=bounce(g.name);b.res++;b.spent=g.price;
@@ -1049,9 +1049,14 @@ let cur={id:null,el:null,cleanup:null};
 const phone=$('#phone');
 // Pin a screen's bottom buttons (everything after its last spacer) to the bottom while the page scrolls.
 function dockActions(el){const c=el.querySelector(':scope > .content');if(!c||c.classList.contains('tabs'))return;const g=[...c.children].filter(x=>x.classList.contains('grow')).pop();if(!g)return;const after=[];for(let n=g.nextElementSibling;n;n=n.nextElementSibling)after.push(n);if(!after.some(x=>x.matches('.btn,button,a')||x.querySelector('.btn')))return;const bar=document.createElement('div');bar.className='actionbar';after.forEach(x=>bar.appendChild(x));c.appendChild(bar);}
-function build(id){const sc=SCREENS[id];const el=document.createElement('section');el.className='screen'+(sc.night?' night':'');el.innerHTML=sc.render();dockActions(el);return el;}
+// After setup, every screen gets the nav bar. The tab it lights up follows where the screen lives.
+const TAB_OF={tomb:'graveyard',rehandoff:'graveyard',didres:'graveyard',back:'graveyard',rip:'graveyard',log:'graveyard',graveyard:'graveyard',
+ settings:'settings',meet:'settings',editName:'settings',privacy:'settings',discounts:'settings',banksetup:'settings',found:'settings'};
+function build(id){const sc=SCREENS[id];const el=document.createElement('section');el.className='screen'+(sc.night?' night':'');el.innerHTML=sc.render();
+ if(S.onboarded&&id!=='welcome'&&!el.querySelector('.tabbar')){const tab=TAB_OF[id]||'home';el.querySelector(':scope > .content')?.classList.add('tabs');el.insertAdjacentHTML('beforeend',tabbar(tab));T.tab=tab;}
+ dockActions(el);return el;}
 function settlePill(el,animate){const pill=el.querySelector('.tabbar .pill');if(!pill)return;const set=()=>{pill.style.transform=`translateX(calc(${pill.dataset.to} * (100% + 4px)))`;};animate?requestAnimationFrame(()=>requestAnimationFrame(set)):set();}
-function go(id,anim='push'){if(!SCREENS[id])id='home';const sc=SCREENS[id];if(cur.cleanup)cur.cleanup();const el=build(id);const old=cur.el;
+function go(id,anim='push'){if(!SCREENS[id])id='home';if(!RET_SCREENS.includes(id))forgetReturn();const sc=SCREENS[id];if(cur.cleanup)cur.cleanup();const el=build(id);const old=cur.el;
  el.classList.add('enter-'+anim);phone.appendChild(el);
  if(old){old.classList.add('exit-'+anim);setTimeout(()=>old.remove(),anim==='tab'?220:420);}
  setTimeout(()=>el.classList.remove('enter-'+anim),520);
@@ -1059,6 +1064,9 @@ function go(id,anim='push'){if(!SCREENS[id])id='home';const sc=SCREENS[id];if(cu
  cur={id,el,cleanup:sc.mount?sc.mount(el)||null:null};
  const c=el.querySelector('.content');if(c)c.scrollTop=0;
 }
+const RET_KEY='sg-return-v1',RET_SCREENS=['handoff','didwork','rehandoff','didres','switchto'];
+function rememberReturn(){try{const keep={};for(const k of ['target','reviveId','sw','subId','tombId','returnTo'])keep[k]=T[k];localStorage.setItem(RET_KEY,JSON.stringify({id:cur.id,at:Date.now(),T:keep}));}catch{}}
+function forgetReturn(){try{localStorage.removeItem(RET_KEY);}catch{}}
 function rerender(){if(!cur.id)return;const sc=SCREENS[cur.id];const scroll=cur.el.querySelector('.content')?.scrollTop||0;if(cur.cleanup)cur.cleanup();const el=build(cur.id);cur.el.replaceWith(el);el.querySelectorAll('.stagger').forEach(s=>s.classList.remove('stagger'));const c=el.querySelector('.content');if(c)c.scrollTop=scroll;settlePill(el,false);cur={id:cur.id,el,cleanup:sc.mount?sc.mount(el)||null:null};}
 phone.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||!phone.contains(t)||t.disabled)return;const f=ACT[t.dataset.act];if(!f)return;if(t.tagName!=='A')e.preventDefault();f(t.dataset.arg,t);});
 // Coming back from a cancel page: ask whether it worked.
@@ -1080,6 +1088,7 @@ applyPrefs();
    Start
    ========================================================================= */
 if(!S.onboarded){go('welcome','fade');}
+else if((()=>{try{const r=JSON.parse(localStorage.getItem(RET_KEY)||'null');if(!r||Date.now()-r.at>6*3600e3)return false;Object.assign(T,r.T);T.pendingReturn=true;go({handoff:'didwork',rehandoff:'didres'}[r.id]||r.id,'fade');return true;}catch{return false;}})()){}
 else{go('home','fade');
   // A trial inside its warning window gets the dramatic alert once a day.
   const due=S.prefs.trialAlerts&&S.trials.find(t=>{const left=(trialEnds(t)-Date.now())/DAY;return left<=(t.warn==='week'?7:2)&&t.snoozed!==today();});
@@ -1090,5 +1099,5 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 // new version has taken over, reload the next time the tab is hidden (so nothing jumps mid-tap).
 if('serviceWorker' in navigator){let had=!!navigator.serviceWorker.controller,pending=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return;}pending=true;if(document.visibilityState==='hidden')location.reload();});
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});else if(pending)location.reload();});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});else if(pending&&!T.pendingReturn)location.reload();});
  setInterval(()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}),30*60*1000);}
