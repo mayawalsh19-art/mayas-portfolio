@@ -50,7 +50,7 @@ const SI={
  chev:'<path d="M9 6l6 6-6 6"/>',
  tag:'<path d="M3 12.5V4.5A1.5 1.5 0 0 1 4.5 3h8l8.5 8.5-9.5 9.5z"/><circle cx="8" cy="8" r="1.6"/>'
 };
-const sicon=(k,bg)=>`<span class="set-ic" style="background:var(--${bg})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SI[k]}</svg></span>`;
+const sicon=(k,bg)=>`<span class="set-ic${bg?' on':''}"${bg?` style="background:var(--${bg})"`:''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SI[k]}</svg></span>`;
 const chev=`<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SI.chev}</svg>`;
 function srow({icon,bg,label,sub,value,a,arg,toggle,on,danger,link,id}){const inner=`${sicon(icon,bg)}<span class="set-label"><span${danger?' class="c-danger"':''}>${label}</span>${sub?`<span class="set-sub">${sub}</span>`:''}</span>${value!==undefined?`<span class="set-val">${value}</span>`:''}${toggle?`<span class="toggle" role="switch" aria-checked="${!!on}" aria-hidden="true"></span>`:''}${(a&&!toggle&&!danger)||link?chev:''}`;
  if(link)return `<a class="set-row" href="${link}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
@@ -191,21 +191,21 @@ function allTips(){const tips=[];const subs=S.subs.filter(x=>!x.bundle);const by
  // 1. discounts for who you are
  for(const s of subs){const d=cheaperFor(s,who);if(!d)continue;const w=WHO[d.who].short;
   tips.push({id:'disc:'+s.id,kind:'discount',subs:[s.name],save:d.save,url:d.url,cta:`Get the ${w} price`,sw:{subId:s.id,plan:d.plan,price:d.newPrice,verify:w},
-   title:`${d.plan}`,text:`You pay ${m(monthly(s))}. ${esc(d.plan)} is ${d.newPrice===0?'free for you':d.newPrice!=null?m(d.newPrice)+'/mo':'cheaper'}${d.note?' '+esc(d.note):''}.${d.save?` That’s ${m(d.save)} a year back.`:' Check the price on their page.'}`});}
+   title:`${d.plan}`,text:`You pay ${m(monthly(s))}. ${esc(d.plan)} is ${d.newPrice===0?'free for you':d.newPrice!=null?m(d.newPrice)+'/mo':'cheaper'}${d.note?' '+esc(d.note):''}.${d.save?` You’d save ${m(d.save)} a year.`:' Check the price on their page.'}`});}
  // 2. paying twice
  const sp=by('Spotify'),hu=by('Hulu');
- if(sp&&hu&&sp.plan==='Spotify Premium Student')tips.push({id:'ov:spotify-hulu-done',kind:'overlap',subs:[sp.name,hu.name],save:r2(monthly(hu)*12),bury:hu.id,title:'Hulu already comes with your Spotify',text:`Spotify Student includes Hulu. Drop yours: ${m(monthly(hu)*12)}/yr.`});
+ if(sp&&hu&&sp.plan==='Spotify Premium Student')tips.push({id:'ov:spotify-hulu-done',kind:'overlap',subs:[sp.name,hu.name],save:r2(monthly(hu)*12),bury:hu.id,title:'Hulu already comes with your Spotify',text:`Spotify Student includes Hulu. Cancel yours and save ${m(monthly(hu)*12)} a year.`});
  else if(who.includes('student')&&sp&&hu)tips.push({id:'ov:spotify-hulu',kind:'overlap',subs:[sp.name,hu.name],save:r2(monthly(hu)*12),url:'https://www.spotify.com/us/student/',cta:'See Spotify Student',sw:{subId:sp.id,plan:'Spotify Premium Student',price:6.99,verify:'student',thenBury:hu.id},
-  title:'Hulu comes with Spotify Student',text:`Spotify Student includes Hulu. Switch and bury Hulu: ${m(monthly(hu)*12)}/yr.`});
+  title:'Hulu comes with Spotify Student',text:`Spotify Student includes Hulu. Switch, then cancel Hulu to save ${m(monthly(hu)*12)} a year.`});
  for(const s of subs)for(const a of addonsOf(s)){const twin=subs.find(x=>x!==s&&canon(x.name)===canon(a.name));if(twin)tips.push({id:'ov:addon:'+s.id+a.id,kind:'overlap',subs:[s.name,twin.name],save:r2(Math.min(a.price,monthly(twin))*12),act:['openSub',s.id],cta:`Open ${s.name}`,bury:twin.id,
-  title:`You pay for ${a.name} twice`,text:`You pay for ${esc(a.name)} twice. Keep one: ${m(Math.min(a.price,monthly(twin))*12)}/yr.`});}
+  title:`You pay for ${a.name} twice`,text:`It’s inside ${esc(s.name)} and on its own too. Cancel one and save ${m(Math.min(a.price,monthly(twin))*12)} a year.`});}
  const ic=by('iCloud+'),go=by('Google One');
- if(ic&&go){const low=monthly(ic)<monthly(go)?ic:go;tips.push({id:'ov:storage',kind:'overlap',subs:[ic.name,go.name],save:r2(monthly(low)*12),act:['openSub',low.id],bury:low.id,cta:`Open ${low.name}`,title:'Two cloud storage plans',text:`Keep one: ${m(monthly(low)*12)}/yr.`});}
+ if(ic&&go){const low=monthly(ic)<monthly(go)?ic:go;tips.push({id:'ov:storage',kind:'overlap',subs:[ic.name,go.name],save:r2(monthly(low)*12),act:['openSub',low.id],bury:low.id,cta:`Open ${low.name}`,title:'Two cloud storage plans',text:`You only need one. Cancel ${esc(low.name)} and save ${m(monthly(low)*12)} a year.`});}
  const yt=by('YouTube Premium');
- if(yt&&sp&&!(who.includes('student')))tips.push({id:'ov:ytmusic',kind:'overlap',subs:[yt.name,sp.name],save:r2(monthly(sp)*12),act:['openSub',sp.id],bury:sp.id,cta:'Open Spotify',title:'YouTube Premium includes YouTube Music',text:`Use YouTube Music, drop Spotify: ${m(monthly(sp)*12)}/yr.`});
+ if(yt&&sp&&!(who.includes('student')))tips.push({id:'ov:ytmusic',kind:'overlap',subs:[yt.name,sp.name],save:r2(monthly(sp)*12),act:['openSub',sp.id],bury:sp.id,cta:'Open Spotify',title:'YouTube Premium includes YouTube Music',text:`YouTube Premium comes with YouTube Music. Cancel Spotify and save ${m(monthly(sp)*12)} a year.`});
  // 3. pay yearly
  for(const s of subs){const y=YEARLY[canon(s.name)];if(!y||s.cadence==='yearly'||Math.abs(s.price-y.monthly)>y.monthly*.1)continue;const save=r2(s.price*12-y.yearly);if(save<5)continue;
-  tips.push({id:'yr:'+s.id,kind:'yearly',subs:[s.name],save,url:cancelUrl(s.name),cta:`Switch on ${s.name}`,sw:{subId:s.id,plan:'Yearly plan',price:y.yearly,cadence:'yearly'},title:`${s.name}, paid yearly`,text:`${m(y.yearly)}/yr instead of ${m(s.price*12)}.`});}
+  tips.push({id:'yr:'+s.id,kind:'yearly',subs:[s.name],save,url:cancelUrl(s.name),cta:`Switch on ${s.name}`,sw:{subId:s.id,plan:'Yearly plan',price:y.yearly,cadence:'yearly'},title:`${s.name}, paid yearly`,text:`Pay ${m(y.yearly)} once a year instead of ${m(s.price*12)} month by month.`});}
  // 4. plans with ads, only for things you barely use
  for(const s of subs){const a=AD_PLANS[canon(s.name)];if(!a||!(s.rating==='barely'||s.rating==='sometimes')||monthly(s)-a.price<1)continue;const save=r2((monthly(s)-a.price)*12);
   tips.push({id:'ads:'+s.id,kind:'ads',subs:[s.name],save,url:cancelUrl(s.name),cta:`Change plan on ${s.name}`,sw:{subId:s.id,plan:a.plan,price:a.price},title:`${s.name}: ${a.plan}`,text:`${a.price?m(a.price)+'/mo':'Free'} instead of ${m(s.price)}${a.note?'. '+esc(a.note):''}.`});}
@@ -259,7 +259,7 @@ function tipsTotal(tips=allTips()){const best=bestTips(tips);return {total:r2(be
 function tipsParts(best=bestTips()){const by={};for(const t of best)by[t.kind]=(by[t.kind]||0)+(t.save||0);return Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${KIND[k].label} ${m(v)}`).join(' · ');}
 function tipCard(t,showSubs){const k=KIND[t.kind];const bs=t.bury&&getSub(t.bury);
  const btn=t.sw?`<button class="btn primary sm" ${act('startSwitch',t.id)}>Switch${t.sw.merge?' to the bundle':t.sw.cadence==='yearly'?' to yearly':''}</button>`:bs?`<button class="btn bury sm" ${act('buryOne',bs.id)}>Bury ${esc(bs.name)}</button>`:t.url?`<a class="btn light sm" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.cta)} ↗</a>`:t.act?`<button class="btn light sm" ${act(t.act[0],t.act[1])}>${esc(t.cta)}</button>`:'';
- return `<div class="card thick tip ${k.cls}" style="gap:8px"><span class="row between" style="gap:8px"><span class="t-cap c-dirt">${k.label.toUpperCase()}${showSubs?' · '+t.subs.map(x=>esc(x.toUpperCase())).join(' + '):''}</span>${t.save?`<span class="chip bg-paper">${m(t.save)}/yr</span>`:''}</span><span class="t-strong">${esc(t.title)}</span><span class="t-dp">${t.text}</span>${btn}</div>`;}
+ return `<div class="card thick tip" style="gap:8px"><span class="row between" style="gap:10px;align-items:flex-start"><span class="stack" style="gap:2px;min-width:0"><span class="t-cap c-dirt">${k.label.toUpperCase()}${showSubs?' · '+t.subs.map(x=>esc(x.toUpperCase())).join(' + '):''}</span><span class="t-strong">${esc(t.title)}</span></span>${t.save?`<span class="chip tipsave ${k.cls}">${m(t.save)}/yr</span>`:''}</span><span class="t-sm">${t.text}</span>${btn}</div>`;}
 const cancelUrl=n=>CATALOG[n]?.cancel||SEARCH(`how to cancel ${n} subscription`);
 const homeUrl=n=>CATALOG[n]?.home||SEARCH(`${n} subscribe`);
 const hasDirectCancel=n=>!!CATALOG[n]?.cancel;
@@ -489,7 +489,9 @@ function zombie(name){const c=svcColor(name),ink=svcInk(name),L=esc(letter(name)
 function bat(name,lead){const c=svcColor(name);return `<svg viewBox="0 0 60 36" aria-hidden="true"><path class="wl" d="M30 15C22 5 10 3 2 9c6 1 8 5 7 9 4-3 8-1 9 3 3-4 8-3 12 0z" fill="#1E1B2E" stroke="#F6F1E7" stroke-width="1.2" stroke-linejoin="round"/><path class="wr" d="M30 15c8-10 20-12 28-6-6 1-8 5-7 9-4-3-8-1-9 3-3-4-8-3-12 0z" fill="#1E1B2E" stroke="#F6F1E7" stroke-width="1.2" stroke-linejoin="round"/><path d="M24.5 12L24 4l4.5 5.5zM35.5 12l.5-8-4.5 5.5z" fill="#1E1B2E"/><ellipse cx="30" cy="18" rx="7.5" ry="9.5" fill="#1E1B2E"/>${lead?`<circle cx="30" cy="22" r="4.6" fill="${c}"/><text x="30" y="24.6" text-anchor="middle" font-family="Bagel Fat One, sans-serif" font-size="7" fill="${svcInk(name)}">${esc(letter(name))}</text>`:''}<circle cx="27" cy="15.5" r="1.8" fill="#FFD166"/><circle cx="33" cy="15.5" r="1.8" fill="#FFD166"/><path d="M28.3 19.5l.8 1.8.8-1.8M30.1 19.5l.8 1.8.8-1.8" fill="#fff"/></svg>`;}
 const BATS=[{x:-120,y:-150,d:1.55,s:1.25,lead:1},{x:110,y:-170,d:1.7,s:.9},{x:-60,y:-210,d:1.85,s:.75},{x:140,y:-90,d:2.0,s:.8},{x:20,y:-230,d:2.1,s:.65}];
 const svcColor=n=>fxFor(n)===SVC_FX._?'var(--blush)':fxFor(n).c[0];
-const svcInk=n=>{const c=svcColor(n);if(!c.startsWith('#'))return 'var(--ink)';const v=parseInt(c.slice(1),16);const L=(0.299*(v>>16)+0.587*(v>>8&255)+0.114*(v&255))/255;return L>.6?'var(--ink)':'var(--bone)';};
+// Letter on a brand-colored tile: ink or bone, whichever has more contrast (WCAG formula).
+const lumOf=h=>{const v=parseInt(h.slice(1),16);return [v>>16,v>>8&255,v&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4;}).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);};
+const svcInk=n=>{const c=svcColor(n);if(!c.startsWith('#')||c.length!==7)return 'var(--ink)';const L=lumOf(c);return (L+.05)/(lumOf('#1E1B2E')+.05)>=(lumOf('#F6F1E7')+.05)/(L+.05)?'var(--ink)':'var(--bone)';};
 // ---------- Little brand pieces used around the app ----------
 const HORIZON=`<svg class="horizon" viewBox="0 0 320 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38q40-10 80-2t90-4 80 2 70-4V44H0z" fill="#6B4A3A"/><path d="M150 36l3-8 2 8M206 35l2-6 3 6M300 34l3-8 2 8M118 37l2-5 2 5" stroke="#7FD67A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="#C9C4D6" stroke="#1E1B2E" stroke-width="2"><path d="M222 36V20a9 9 0 0 1 18 0v16z"/><path d="M252 35V12a12 12 0 0 1 24 0v23z"/><path d="M284 35V24a7 7 0 0 1 14 0v11z"/></g><path d="M258 18h12M264 13v12" stroke="#6B4A3A" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 const NIGHT=`<svg class="sky" viewBox="0 0 120 70" aria-hidden="true"><path d="M92 14a16 16 0 1 0 14 24 13 13 0 1 1-14-24z" fill="#FFD166"/><g fill="#F6F1E7"><path class="tw" d="M60 12l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z"/><circle class="tw d2" cx="40" cy="30" r="1.4"/><circle class="tw d3" cx="78" cy="50" r="1.2"/><circle class="tw d4" cx="112" cy="58" r="1.4"/><circle class="tw d2" cx="22" cy="10" r="1"/></g></svg>`;
@@ -516,7 +518,7 @@ function logBody(){const names=[...new Set(S.log.filter(e=>e.type!=='checkin').m
   ${S.log.length?`
   <div class="timeline">${ev.map((e,i)=>{const mk=e.at.slice(0,7);const head=i===0||ev[i-1].at.slice(0,7)!==mk;const d=new Date(e.at);const open=monthOpen(mk);
    const inMonth=ev.filter(x=>x.at.slice(0,7)===mk);const cnt=k=>inMonth.filter(x=>x.type===k).length;const sum=[cnt('checkin')&&cnt('checkin')+' check-in'+(cnt('checkin')>1?'s':''),cnt('buried')&&cnt('buried')+' buried',cnt('res')&&cnt('res')+' back',cnt('switched')&&cnt('switched')+' switched'].filter(Boolean).join(', ');
-   return (head?`<button class="logmonth" ${act('toggleMonth',mk)} aria-expanded="${open}"><span>${['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]} ${d.getFullYear()}</span><span class="t-cap c-plum lm-sum">${open?'':sum}</span>${CHEVD}</button>`:'')+(open?`<div class="event"><span class="ev-ic ev-${e.type}">${EV_ICON[e.type]||EV_ICON.buried}</span><span class="stack-s" style="gap:1px"><span class="t-cap c-plum">${fmtCaps(e.at.slice(0,10))}${e.auto?' · found in your bank':''}</span><span class="t-strong">${e.type==='checkin'?`Checked in · ${e.rated} rated${e.barely?` · ${e.barely} barely used`:''}`:e.type==='buried'?(e.trial?`Cancelled the ${esc(e.name)} trial before it charged`:'Buried '+esc(e.name)+(e.with?.length?' + '+e.with.map(esc).join(' + '):'')):e.type==='switched'?'Switched '+esc(e.name)+' to '+esc(e.plan||'a cheaper plan'):'Resurrected '+esc(e.name)}</span></span></div>`:'');}).join('')}</div>${ironFence('That’s the whole story so far.')}`
+   return (head?`<button class="logmonth" ${act('toggleMonth',mk)} aria-expanded="${open}"><span>${['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]} ${d.getFullYear()}</span><span class="t-cap c-plum lm-sum">${open?'':sum}</span>${CHEVD}</button>`:'')+(open?`<div class="event"><span class="ev-ic ev-${e.type}">${EV_ICON[e.type]||EV_ICON.buried}</span><span class="stack-s" style="gap:1px"><span class="t-cap c-plum">${fmtCaps(e.at.slice(0,10))}${e.auto?' · found in your bank':''}</span><span class="t-strong">${e.type==='checkin'?`Checked in · ${e.rated} rated${e.barely?` · ${e.barely} barely used`:''}`:e.type==='buried'?(e.trial?`Cancelled the ${esc(e.name)} trial before it charged`:'Buried '+esc(e.name)+(e.with?.length?' + '+e.with.map(esc).join(' + '):'')):e.type==='switched'?'Switched '+esc(e.name)+' to '+esc(e.plan||'a cheaper plan'):'Resurrected '+esc(e.name)}</span></span></div>`:'');}).join('')}</div>${ironFence('')}`
   :`<div class="stack" style="align-items:center;text-align:center;gap:10px;padding-top:16px"><div class="row" style="gap:6px;align-items:flex-end">${plot('Content',90)}${CANDLE}</div><span class="t-title c-bone">Nothing logged yet.</span></div>${ironFence('')}`}`;}
 function tabbar(active){const tabs=[['home','Home'],['graveyard','Graveyard'],['settings','Settings']];const from=Math.max(0,tabs.findIndex(t=>t[0]===T.tab));const to=tabs.findIndex(t=>t[0]===active);
  return `<nav class="tabbar" aria-label="Tabs"><span class="pill" data-to="${to}" style="transform:translateX(calc(${from} * (100% + 4px)))"></span>${tabs.map(([k,l],i)=>`<button class="${i===to?'on':''}" ${act('tab',k)} aria-current="${i===to?'page':'false'}">${ICON[k]}<span>${l}</span></button>`).join('')}</nav>`;}
@@ -534,12 +536,12 @@ welcome:{night:true,render:()=>`<div class="content mid"><div class="grow"></div
    <div class="bob">${plot('Content',140,'emerge')}</div>
    <div class="t-xl c-blush" style="font-size:44px;line-height:.95">subscription</div><div class="t-xl c-bone" style="margin-top:-12px">graveyard</div>
    </div>
-  <div class="grow"></div><button class="btn light" ${act('go','add')}>Get started</button><button class="btn ghost" ${act('skipToHome')}>I already have an account</button></div>`},
-meet:{render:()=>`<div class="content mid"><div style="height:8px"></div>
+  <div class="grow"></div><button class="btn light" ${act('go','editName')}>Get started</button><button class="btn ghost" ${act('skipToHome')}>I already have an account</button></div>`},
+meet:{render:()=>`<div class="content mid">${S.onboarded?`<button class="backlink" style="align-self:flex-start" ${act('back','settings')}>←&nbsp; Settings</button>`:'<div style="height:8px"></div>'}
   <div class="wave">${plot('Content',170)}</div><h2 class="t-l">Meet Plot.</h2>
   <p class="t-body c-plum">Plot finds what you don’t use and helps you bury it.</p>
   <div class="card stagger" style="width:100%;gap:12px">${[['Content','A 2-minute check-in, once a month'],['Sleepy','Bury what you don’t use'],['Resurrected','Bring anything back, no judgment']].map(([md,t])=>`<div class="row">${plot(md,36)}<span class="t-strong">${t}</span></div>`).join('')}</div>
-  <div class="grow"></div><button class="btn primary" ${S.onboarded?act('back','settings'):act('go','add')}>${S.onboarded?'Back to Settings':'Nice to meet you'}</button></div>`},
+  <div class="grow"></div>${S.onboarded?'':`<button class="btn primary" ${act('go','add')}>Nice to meet you</button>`}</div>`},
 add:{render:()=>`<div class="content">
   <span class="t-cap c-dirt">STEP 1 OF 3</span><h2 class="t-l">Link your bank</h2>
   <p class="t-body c-plum">Plot finds what you pay for.</p>
@@ -564,9 +566,9 @@ banksetup:{render:()=>{const local=['localhost','127.0.0.1'].includes(location.h
    ${srow({icon:'scan',bg:'candle',label:'Save and connect',a:'savePlaidKeys'})}
   </div><span class="set-note">Get both from a free account at <a href="https://dashboard.plaid.com/signup" target="_blank" rel="noopener">dashboard.plaid.com</a> → <a href="https://dashboard.plaid.com/developers/keys" target="_blank" rel="noopener">Developers → Keys</a>. Use the Sandbox secret. Plot checks them with Plaid and saves them on this computer only.</span></div>`
    :`<div class="set-sec"><span class="set-h">Plaid keys</span><div class="set-group">${srow({icon:'info',bg:'stone',label:'Add keys in Vercel',sub:'Project → Settings → Environment Variables'})}</div></div>`):''}
-  <div class="grow"></div>${fence('Pretend banks only. Plot promises.')}</div>`;}},
+  <div class="grow"></div>${fence('Pretend banks only. No real money is touched.')}</div>`;}},
 search:{render:()=>`<div class="content">
-  <button class="backlink" ${act('back',S.onboarded?'home':'add')}>←&nbsp; ${S.onboarded?'Dashboard':'Back'}</button>
+  <button class="backlink" ${act('back',S.onboarded?'home':'add')}>←&nbsp; ${S.onboarded?'Home':'Back'}</button>
   <h2 class="t-l">Add a subscription</h2>
   <label class="searchbox">${'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'}<input id="q" type="search" placeholder="Search Netflix, Spotify, iCloud…" autocomplete="off" value="${esc(T.q||'')}" aria-label="Search subscriptions"></label>
   <div id="svcRes" class="stack" style="gap:12px">${svcResults(T.q)}</div>
@@ -582,18 +584,18 @@ byhand:{render:()=>`<div class="content">
   <div class="field"><label id="cycLbl">Billing</label><div class="seg" role="group" aria-labelledby="cycLbl"><button type="button" aria-pressed="${T.prefill?.plans[0][2]!=='yearly'}" data-cycle="monthly">Monthly</button><button type="button" aria-pressed="${T.prefill?.plans[0][2]==='yearly'}" data-cycle="yearly">Yearly</button></div></div>
   <div class="card row" style="flex-direction:row"><div class="stack-s grow" style="gap:2px"><span class="t-strong">This is a free trial</span></div><button type="button" class="toggle" role="switch" aria-checked="false" aria-label="This is a free trial" id="fTrial"></button></div>
   </form>
-  ${fence('Plot will keep an eye on it.')}
+  ${fence('Plot reminds you before it charges.')}
   <div class="grow"></div><button class="btn primary" ${act('saveManual')}>Save</button><button class="btn ghost" ${act('saveManual','again')}>Save and add another</button></div>`,
   mount(el){const tg=$('#fTrial',el);tg.addEventListener('click',()=>tg.setAttribute('aria-checked',tg.getAttribute('aria-checked')!=='true'));el.querySelectorAll('[data-cycle]').forEach(b=>b.addEventListener('click',()=>el.querySelectorAll('[data-cycle]').forEach(x=>x.setAttribute('aria-pressed',x===b))));if(!T.prefill)$('#fName',el).focus({preventScroll:true});
   el.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{el.querySelectorAll('[data-plan]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#fPrice',el).value=(+b.dataset.price).toFixed(2);el.querySelectorAll('[data-cycle]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cycle===b.dataset.cad));}));
   const wrap=$('#hAddWrap',el),box=$('#hAdd',el);let shown='';
   const upd=()=>{const svc=canon($('#fName',el).value);const opts=ADDON_OPTIONS[svc];if(svc===shown)return;shown=svc;wrap.hidden=!opts?.length;box.innerHTML=(opts||[]).map(([n,p])=>`<button type="button" class="optchip" aria-pressed="false" data-name="${esc(n)}" data-price="${p}">${esc(n)} <b>${m(p)}</b></button>`).join('');};
   $('#fName',el).addEventListener('input',upd);upd();box.addEventListener('click',e=>{const b=e.target.closest('.optchip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});}},
-found:{mount(){if(!S.scan||T.scanError||T.autoAdv===S.scan)return;const r=S.scan;T.autoAdv=r;setTimeout(()=>{if(cur.id!=='found')return;applyScan();if(S.onboarded){toast(`Plot found ${S.subs.length} subscriptions.`);go('home','fade');}else go('trials','fade');},900);},
+found:{mount(){if(!S.scan||T.scanError||T.autoAdv===S.scan)return;const r=S.scan;T.autoAdv=r;setTimeout(()=>{if(cur.id!=='found')return;applyScan();if(S.onboarded){toast(`Plot found ${S.subs.length} subscriptions.`);go('settings','fade');}else go('trials','fade');},900);},
   render:()=>{const r=S.scan;
   if(T.scanError) return `<div class="content mid"><div class="grow"></div>${plot('Alarmed',140)}<h2 class="t-m">Plot couldn’t read the bank.</h2><p class="t-body c-plum">${esc(T.scanError)}</p><div class="grow"></div><button class="btn primary" ${act('rescan')}>Try again</button><button class="btn ghost" ${act('go','byhand')}>Add them by hand instead</button></div>`;
-  if(!r) return `<div class="content mid"><div class="grow"></div>${DIG}<h2 class="t-m">Plot is digging through your statements.</h2><p class="t-dp c-plum">${esc(T.scanMsg||'Waiting for the demo bank…')}</p><div class="grow"></div></div>`;
-  return `<div class="content mid"><div class="grow"></div>${plot('Resurrected',130,'emerge')}<h2 class="t-l">Plot found ${r.subscriptions.length}.</h2><p class="t-dp c-plum">Out of ${r.scanned} charges.</p><div class="grow"></div></div>`;}},
+  if(!r) return `<div class="content mid"><div class="grow"></div>${DIG}<h2 class="t-m">Plot is digging through your statements.</h2><p class="t-sm c-plum">${esc(T.scanMsg||'Waiting for the demo bank…')}</p><div class="grow"></div></div>`;
+  return `<div class="content mid"><div class="grow"></div>${plot('Resurrected',130,'emerge')}<h2 class="t-l">Plot found ${r.subscriptions.length}.</h2><p class="t-sm c-plum">Plot looked at ${r.scanned} charges from your bank.</p><div class="grow"></div></div>`;}},
 trials:{render:()=>{
   // Trials Plot found can be ghosted (cancelled before they charge). Paying subscriptions are just listed.
   // Add-ons and add-on trials sit inside their subscription's row, not as rows of their own.
@@ -609,7 +611,7 @@ trials:{render:()=>{
   const ghosted=S.trials.filter(t=>t.ghost).length,stopped=(S.scan?.stopped||[]).length;
   return `<div class="content">
   <span class="t-cap c-dirt">STEP 2 OF 3</span><h2 class="t-l">Plot found ${subs.length+tops.length}.</h2>
-  ${S.trials.length?`<p class="t-body c-plum" style="margin-top:-6px">Ghost the trials you don’t want.</p>`:''}
+  ${S.trials.length?`<p class="t-body c-plum" style="margin-top:-6px">Ghost the free trials you don’t want to pay for.</p>`:''}
   <div class="tally" aria-live="polite"><span><i class="tl-solid"></i><b>${subs.length}</b> paying</span>${S.trials.length?`<span><i class="tl-ghost">${ghostSvg(16)}</i><b>${ghosted}</b> ghosted</span>`:''}</div>
   ${subs.length||tops.length?`<div class="tlist">${tops.map(t=>trialRow(t,'trow')).join('')}${subs.map(x=>{const k=kids(x);
    return `<div class="twrap${k?' has-kids':''}"><div class="trow${T.justGhost===x.id?' just':''}"><span class="logo-tile">${esc(letter(x.name))}</span><span class="stack-s grow" style="gap:1px;min-width:0;text-align:left"><span class="t-strong tr-name">${esc(x.name)}</span><span class="t-cap tr-sub">${m(x.price)}${x.cadence==='yearly'?'/yr':'/mo'}</span></span></div>${k}</div>`;}).join('')}</div>`
@@ -618,13 +620,13 @@ trials:{render:()=>{
   <button class="btn primary" ${act('finishTrials')}>${ghosted?`Ghost ${ghosted} and continue`:'Continue'}</button></div>`;},
   mount(el){setTimeout(()=>{T.justGhost=null;},700);el.querySelectorAll('[data-trial-ends]').forEach(i=>i.addEventListener('change',()=>{const t=getTrial(i.dataset.trialEnds);if(!t||!i.value)return;t.ends=i.value;t.endsSet=true;save();toast(`Got it. ${t.name} charges on ${fmtDay(i.value)}.`);rerender();}));}},
 addtrial:{render:()=>`<div class="content">
-  <button class="backlink" ${act('back',S.onboarded?'home':'trials')}>←&nbsp; ${S.onboarded?'Dashboard':'Any free trials?'}</button><h2 class="t-l">Add a trial</h2>
+  <button class="backlink" ${act('back',S.onboarded?'home':'trials')}>←&nbsp; ${S.onboarded?'Home':'Any free trials?'}</button><h2 class="t-l">Add a trial</h2>
   <div class="field"><label for="tName">Service</label><input id="tName" placeholder="Apple TV+" autocomplete="off"></div>
   <div class="row" style="gap:12px;align-items:flex-start"><div class="field grow"><label for="tEnds">Trial ends</label><input id="tEnds" type="date" value="${addDays(today(),8)}" min="${today()}"></div><div class="field grow"><label for="tPrice">Price after</label><input id="tPrice" placeholder="9.99" inputmode="decimal" autocomplete="off"></div></div>
   <div class="field"><label id="warnLbl">Warn me</label><div class="seg" role="group" aria-labelledby="warnLbl"><button type="button" aria-pressed="true" data-warn="48">48 hours before</button><button type="button" aria-pressed="false" data-warn="week">1 week before</button></div></div>
-  <span class="section-label">Preview on your Dashboard</span>
+  <span class="section-label">Preview on Home</span>
   <div class="trialcard">${plot('Alarmed',40)}<span class="stack-s" style="gap:2px"><span class="t-strong" id="pvTitle"></span><span class="t-cap" id="pvSub"></span></span></div>
-  <div class="card dash"><span class="t-dp" id="pvWarn"></span></div>
+  <div class="card dash"><span class="t-sm" id="pvWarn"></span></div>
   <div class="grow"></div><button class="btn primary" ${act('saveTrial')}>Save trial</button><button class="btn ghost" ${act('back',S.onboarded?'home':'trials')}>Cancel</button></div>`,
   mount(el){const upd=()=>{const name=$('#tName',el).value.trim()||'Apple TV+';const ends=$('#tEnds',el).value;const price=parseFloat($('#tPrice',el).value)||9.99;const warn=$('[data-warn][aria-pressed="true"]',el).dataset.warn;
     const left=ends?daysBetween(today(),ends):null;$('#pvTitle',el).textContent=left===null?`${name} trial charges soon`:left<=0?`${name} trial charges today`:`${name} trial charges in ${left} day${left===1?'':'s'}`;$('#pvSub',el).textContent=`${m(price)}/mo after`;
@@ -634,13 +636,13 @@ addtrial:{render:()=>`<div class="content">
 discounts:{render:()=>{const edit=S.onboarded;const who=myWho();const save=yearlySavings(who);
   return `<div class="content">${edit?`<button class="backlink" ${act('back','settings')}>←&nbsp; Settings</button>`:`<span class="t-cap c-dirt">STEP 3 OF 3</span>`}
   <div class="row between" style="align-items:flex-end"><h2 class="t-l">${edit?'Discounts':'Any of these you?'}</h2>${plot(who.length?'Resurrected':'Content',56)}</div>
-  <p class="t-body c-plum">Some plans are cheaper for these.</p>
+  <p class="t-body c-plum">Some services cost less for these groups.</p>
   <div class="stack" style="gap:8px">${Object.entries(WHO).map(([k,w])=>`<button class="whochip${who.includes(k)?' on':''}" ${act('toggleWho',k)} aria-pressed="${who.includes(k)}"><span class="stack-s grow" style="gap:2px;text-align:left"><span class="t-strong">${w.label}</span><span class="t-cap">${w.sub}</span></span><span class="tick" aria-hidden="true"></span></button>`).join('')}</div>
   ${!edit?(()=>{const {total,best}=tipsTotal();const top=best.filter(t=>t.sw).slice(0,3);if(!top.length)return '';
     return `<div class="card thick" style="gap:10px"><span class="row between"><span class="t-cap c-dirt">CHEAPER PLANS PLOT FOUND</span><span class="chip bg-moss">${m(total)}/yr</span></span>${top.map(t=>`<button class="dealrow" ${act('startSwitch',t.id)}><span class="stack-s grow" style="gap:1px;text-align:left;min-width:0"><span class="t-strong">${esc(t.title)}</span><span class="t-cap c-plum">${esc(t.subs.join(' + '))} · saves ${m(t.save)}/yr</span></span><span class="chip bg-ink">Switch</span></button>`).join('')}<span class="t-cap c-plum">${tipsParts(best)}. More in Notifications.</span></div>`;})():''}
-  ${edit||!who.length||!allTips().some(t=>t.sw)?`<div class="card dash" style="gap:6px">${who.length?(save>0?`<span class="t-title">Plot found ${m(save)} a year in cheaper plans.</span><span class="t-cap c-plum">${S.subs.filter(x=>cheaperFor(x)).map(x=>esc(x.name)).join(', ')}.</span>`:`<span class="t-dp">No cheaper plans for that yet.</span>`):`<span class="t-dp">No proof needed here.</span>`}</div>`:''}
+  ${edit||!who.length||!allTips().some(t=>t.sw)?`<div class="card dash" style="gap:6px">${who.length?(save>0?`<span class="t-title">Plot found ${m(save)} a year in cheaper plans.</span><span class="t-cap c-plum">${S.subs.filter(x=>cheaperFor(x)).map(x=>esc(x.name)).join(', ')}.</span>`:`<span class="t-sm">No cheaper plans for that yet.</span>`):`<span class="t-sm">No proof needed here.</span>`}</div>`:''}
   <p class="t-cap c-plum privacy">${ICON.lock||''}Stays on your phone.</p>
-  <div class="grow"></div>${edit?`<button class="btn primary" ${act('back','settings')}>Done</button>`:`<button class="btn primary" ${act('go','nudge')}>${who.length?'Continue':'None of these'}</button>`}</div>`;}},
+  <div class="grow"></div>${edit?`<button class="btn primary" ${act('back','settings')}>Done</button>`:`<button class="btn primary" ${act('finishOnboard')}>${who.length?'Continue':'None of these'}</button>`}</div>`;}},
 savings:{render:()=>SCREENS.inbox.render()},
 switchto:{render:()=>{const t=T.sw;if(!t)return SCREENS.home.render();const sw=t.sw;const s=getSub(sw.subId);if(!s)return SCREENS.home.render();
   const who=sw.merge?sw.merge.map(getSub).filter(Boolean).map(x=>x.name).join(' + '):s.name;const site=sw.merge?'the bundle page':s.name;
@@ -661,12 +663,7 @@ deals:{render:()=>{const {total,best}=tipsTotal();const tips=best;const done=S.s
   <p class="t-body c-plum">${tips.length?`Up to ${m(total)} a year less.`:'Nothing to switch.'}</p>
   ${done.length?`<div class="card" style="background:var(--ink);border:0;color:var(--bone);gap:2px"><span class="t-cap c-blush">SWITCHED (${done.length})</span><span class="t-strong c-moss">+${m(switchedTotal())} a year</span><span class="t-cap c-stone">${done.map(x=>esc(x.name)+' → '+esc(x.plan)).join(' · ')}</span></div>`:''}
   <div class="stack" style="gap:10px">${tips.map(t=>tipCard(t,true)).join('')}</div>
-  <div class="grow"></div><button class="btn primary" ${act('go','nudge')}>${done.length||!tips.length?'Continue':'Maybe later'}</button></div>`;}},
-nudge:{night:true,render:()=>{const d=new Date();const first=new Date(d.getFullYear(),d.getMonth()+1,1);return `<div class="content mid"><div style="height:18px"></div>
-  <span class="t-strong c-stone">${DOW[first.getDay()]}, ${['January','February','March','April','May','June','July','August','September','October','November','December'][first.getMonth()]} 1</span><span class="t-xl c-bone" style="font-size:84px">9:41</span>
-  <p class="t-dp c-stone">Plot nudges you on the 1st.</p><div class="grow"></div>
-  <div class="card" style="width:100%;border:0;gap:8px;color:var(--ink);box-shadow:0 16px 40px -12px rgba(0,0,0,.45);animation:rise .7s cubic-bezier(.2,.9,.3,1.2) .5s both"><span class="row" style="gap:8px"><span style="width:28px;height:28px;border-radius:8px;background:var(--plum);display:grid;place-items:center;overflow:hidden">${plot('Content',26)}</span><span class="t-cap c-plum grow">SUBSCRIPTION GRAVEYARD</span><span class="t-cap c-plum">now</span></span><span class="t-title">Monthly check-in is ready</span><span class="t-dp">About 2 minutes.</span></div>
-  <div class="grow"></div><button class="btn light" ${act('enableNudges')}>Turn on reminders</button><button class="btn ghost" ${act('finishOnboard')}>Not now</button></div>`;}},
+  <div class="grow"></div><button class="btn primary" ${act('finishOnboard')}>${done.length||!tips.length?'Continue':'Maybe later'}</button></div>`;}},
 
 /* ---------- everyday ---------- */
 home:{tab:'home',render:()=>{const h=new Date().getHours();const hi=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(S.profile.name?`, ${esc(S.profile.name)}`:'');const nBarely=S.subs.filter(s=>s.rating==='barely').length,nThin=S.subs.filter(s=>s.rating==='sometimes').length;
@@ -687,70 +684,63 @@ home:{tab:'home',render:()=>{const h=new Date().getHours();const hi=(h<12?'Good 
   ${bar}
   ${others.length?`${secHead('trials',`Trials (${others.length})`)}${isCollapsed('trials')?'':`<div class="stack" style="gap:8px">${others.map(t=>{const d=trialDaysLeft(t);return `<button class="ghostrow" ${act('openTrial',t.id)}>${ghostSvg(30,'bob')}<span class="stack-s grow" style="gap:1px;min-width:0;text-align:left"><span class="t-strong">${esc(tName(t))}</span><span class="t-cap c-plum">${t.ghost?`Cancel ${d<=0?'today':d===1?'by tomorrow':`in ${d} days`}`:`Charges ${m(t.price)} ${d<=0?'today':d===1?'tomorrow':`in ${d} days`}`}</span></span>${chev}</button>`;}).join('')}</div>`}`:''}
   ${S.subs.length?`${secHead('active','Subscriptions',`<button class="t-cap c-plum" ${act('cycleSort')}>Sort: ${S.prefs.sort==='price'?'price':'least used'}</button>`)}
-  ${isCollapsed('active')?'':`<div class="stack stagger" style="gap:8px">${capped(list,'active',6,x=>subRow(x),'subscriptions')}</div><button class="addrow" ${act('openSearch')}>+ Missing one? Add it</button>${fence('Plot checked twice.')}`}`:`<div class="card dash" style="align-items:center;text-align:center;gap:10px">${plot('Sleepy',90)}<span class="t-title">Nothing to watch yet</span><span class="t-body c-plum">Link the demo bank or add one.</span><button class="btn primary fit sm" ${act('openSearch')}>Add a subscription</button></div>`}
+  ${isCollapsed('active')?'':`<div class="stack stagger" style="gap:8px">${capped(list,'active',6,x=>subRow(x),'subscriptions')}</div><button class="addrow" ${act('openSearch')}>+ Missing one? Add it</button>${fence('')}`}`:`<div class="card dash" style="align-items:center;text-align:center;gap:10px">${plot('Sleepy',90)}<span class="t-title">No subscriptions yet</span><span class="t-body c-plum">Link the demo bank or add one.</span><button class="btn primary fit sm" ${act('openSearch')}>Add a subscription</button></div>`}
   </div>${tabbar('home')}`;},
-  mount(el){notifyDeals();const t=$('#dashTotal',el);const now=total();if(T.lastTotal===undefined)countUp(t,0,now,800);else if(T.lastTotal!==now)countUp(t,T.lastTotal,now);T.lastTotal=now;setTimeout(()=>{T.flash=null;},1700);}},
-inbox:{render:()=>{const fresh=T.inboxFresh||[];const {total,best}=tipsTotal();const groups=Object.keys(KIND).map(k=>[k,best.filter(t=>t.kind===k)]).filter(([,l])=>l.length);
-  const card=t=>fresh.includes(t.id)?`<div class="tipnew"><span class="newtag">New</span>${tipCard(t,true)}</div>`:tipCard(t,true);
-  return `<div class="content"><button class="backlink" ${act('back','home')}>←&nbsp; Dashboard</button>
+  mount(el){notifyDeals();T.introBack=null;const t=$('#dashTotal',el);const now=total();if(T.lastTotal===undefined)countUp(t,0,now,800);else if(T.lastTotal!==now)countUp(t,T.lastTotal,now);T.lastTotal=now;setTimeout(()=>{T.flash=null;},1700);}},
+inbox:{render:()=>{const {total,best}=tipsTotal();const groups=Object.keys(KIND).map(k=>[k,best.filter(t=>t.kind===k)]).filter(([,l])=>l.length);
+  const card=t=>tipCard(t,true);
+  return `<div class="content"><button class="backlink" ${act('back','home')}>←&nbsp; Home</button>
   <h2 class="t-l">Notifications</h2>
   ${best.length?`<div class="card nightsky" style="background:var(--ink);border:0;color:var(--bone);gap:4px">${NIGHT}<span class="t-cap c-blush">${best.length} CHEAPER PLAN${best.length>1?'S':''}</span><span class="t-l c-moss">${m(total)}<span class="t-dp c-stone"> /yr</span></span>${(S.switches||[]).length?`<span class="t-cap c-moss">Already saving ${m(switchedTotal())} a year.</span>`:''}</div>
   ${groups.map(([k,l])=>`<span class="section-label">${KIND[k].label} (${l.length})</span><div class="stack" style="gap:10px">${l.map(card).join('')}</div>`).join('')}`
   :`<div class="stack" style="align-items:center;text-align:center;gap:10px;padding-top:20px">${plot('Content',90)}<span class="t-title">All caught up.</span></div>`}
   ${myWho().length?'':`<button class="card dash hint" style="text-align:left;gap:4px" ${act('go','discounts')}><span class="t-strong">Student, teacher or military?</span></button>`}
-  ${fence('Prices can change.')}</div>`;}},
+  ${fence('Prices can change. Check before you switch.')}</div>`;}},
 settings:{tab:'settings',render:()=>{const name=S.profile.name;const due=S.checkins[monthKey()];const n=new Date();const next=new Date(n.getFullYear(),n.getMonth()+1,1);
+  const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  // Icon colors follow the app's rules: green = saves you money, orange = act now / can't undo, everything else stays neutral.
   return `<div class="content tabs">
   <h1 class="t-l">Settings</h1>
-  <button class="set-profile" ${act('go','editName')}>${plot('Content',64)}<span class="stack-s" style="gap:2px;flex:1;min-width:0;text-align:left"><span class="t-title">${name?esc(name):'Add your name'}</span><span class="t-cap c-plum">${S.subs.length} watched · ${S.graves.length} buried · ${m(graveTotal())} saved${switchedTotal()?` · ${m(switchedTotal())}/yr switched`:''}</span></span>${chev}</button>
+  <button class="set-profile" ${act('go','editName')}>${plot('Content',52)}<span class="stack-s" style="gap:2px;flex:1;min-width:0;text-align:left"><span class="t-title">${name?esc(name):'Add your name'}</span><span class="t-cap c-plum">${S.graves.length} buried · ${m(graveTotal())} saved</span></span>${chev}</button>
 
   <div class="set-sec"><span class="set-h">Bank</span><div class="set-group">
-   ${S.bank?srow({icon:'bank',bg:'moss',label:esc(S.bank.name),sub:`${S.bank.mask?'••'+esc(S.bank.mask)+' · ':''}linked ${fmtDay(S.bank.connectedAt.slice(0,10))}`})
-   +srow({icon:'scan',bg:'candle',label:'Check for new subscriptions',a:'rescanFromSettings'})
+   ${S.bank?srow({icon:'bank',label:esc(S.bank.name),value:S.bank.mask?'••'+esc(S.bank.mask):undefined})
+   +srow({icon:'scan',label:'Check for new subscriptions',a:'rescanFromSettings'})
    +srow({icon:'unlink',bg:'pumpkin',label:'Disconnect bank',a:'disconnect',danger:true})
-   :srow({icon:'bank',bg:'stone',label:'Link a bank',sub:'Let Plot find your subscriptions',a:'connectBank'})}
-  </div><span class="set-note">Plot can look, not touch.</span></div>
+   :srow({icon:'bank',label:'Link a bank',a:'connectBank'})}
+  </div></div>
 
   <div class="set-sec"><span class="set-h">Discounts</span><div class="set-group">
-   ${srow({icon:'tag',bg:'moss',label:'Who you are',sub:myWho().length?myWho().map(k=>WHO[k].label).join(', '):'Student, teacher, military…',value:yearlySavings()>0?m(yearlySavings())+'/yr':undefined,a:'go',arg:'discounts'})}
-  </div><span class="set-note">Stays on your phone.</span></div>
-
-  <div class="set-sec"><span class="set-h">Notifications</span><div class="set-group">
-   ${srow({icon:'bell',bg:'blush',label:'Monthly check-in reminder',sub:'On the 1st of every month',a:'togglePref',arg:'checkinNudge',toggle:true,on:S.prefs.checkinNudge})}
-   ${srow({icon:'alarm',bg:'pumpkin',label:'Free trial alerts',sub:'Before a trial turns into a charge',a:'togglePref',arg:'trialAlerts',toggle:true,on:S.prefs.trialAlerts})}
-   ${srow({icon:'tag',bg:'moss',label:'New deals',sub:'When Plot finds a cheaper plan',a:'togglePref',arg:'dealAlerts',toggle:true,on:S.prefs.dealAlerts})}
-   ${srow({icon:'clock',bg:'candle',label:'Warn me',value:S.prefs.trialWarn==='week'?'1 week before':'48 hours before',a:'cycleWarn'})}
+   ${srow({icon:'tag',bg:'moss',label:'Who you are',value:myWho().length===1?WHO[myWho()[0]].label:myWho().length?`${myWho().length} picked`:'None',a:'go',arg:'discounts'})}
   </div></div>
 
-  <div class="set-sec"><span class="set-h">Check-in</span><div class="set-group">
-   ${srow({icon:'cal',bg:'stone',label:'This month',value:due?(typeof due==='string'?'Done '+fmtDay(due):'Done'):'Ready'})}
-   ${srow({icon:'cal',bg:'stone',label:'Next check-in',value:`${MONS[next.getMonth()]} 1`})}
-   ${due?srow({icon:'scan',bg:'candle',label:'Redo this month’s check-in',a:'reopenCheckin'}):''}
+  <div class="set-sec"><span class="set-h">Alerts</span><div class="set-group">
+   ${srow({icon:'cal',label:'Monthly check-in reminder',sub:'A nudge on the 1st of each month',a:'togglePref',arg:'checkinNudge',toggle:true,on:S.prefs.checkinNudge})}
+   ${srow({icon:'alarm',bg:'pumpkin',label:'Free trial ending',a:'togglePref',arg:'trialAlerts',toggle:true,on:S.prefs.trialAlerts})}
+   ${S.prefs.trialAlerts?srow({icon:'clock',label:'Warn me',value:S.prefs.trialWarn==='week'?'1 week before':'2 days before',a:'cycleWarn'}):''}
+   ${srow({icon:'tag',bg:'moss',label:'Cheaper plans',a:'togglePref',arg:'dealAlerts',toggle:true,on:S.prefs.dealAlerts})}
+   ${due?srow({icon:'scan',label:'Redo this month’s check-in',a:'reopenCheckin'}):''}
   </div></div>
 
-  <div class="set-sec"><span class="set-h">Display</span><div class="set-group">
-   ${srow({icon:'sort',bg:'stone',label:'Sort by',value:S.prefs.sort==='price'?'Price':'Least used',a:'cycleSort'})}
-   ${srow({icon:'motion',bg:'blush',label:'Reduce motion',sub:'Fewer animations',a:'togglePref',arg:'reduceMotion',toggle:true,on:S.prefs.reduceMotion})}
+  <div class="set-sec"><span class="set-h">App</span><div class="set-group">
+   ${srow({icon:'motion',label:'Reduce motion',a:'togglePref',arg:'reduceMotion',toggle:true,on:S.prefs.reduceMotion})}
+   ${srow({icon:'info',label:'How Plot works',a:'go',arg:'meet'})}
+   ${installed?'':srow({icon:'phone',label:'Add to Home Screen',sub:'In Safari: Share → Add to Home Screen'})}
   </div></div>
 
   <div class="set-sec"><span class="set-h">Your data</span><div class="set-group">
-   ${srow({icon:'download',bg:'moss',label:'Download my data',a:'exportData'})}
-   ${srow({icon:'shield',bg:'stone',label:'Privacy',a:'go',arg:'privacy'})}
+   ${srow({icon:'shield',label:'Privacy',a:'go',arg:'privacy'})}
+   ${srow({icon:'download',label:'Download my data',a:'exportData'})}
    ${srow({icon:'trash',bg:'pumpkin',label:T.eraseArmed?'Tap again to erase everything':'Erase all data',a:'erase',danger:true})}
-  </div><span class="set-note">Stored on this phone only.</span></div>
+  </div><span class="set-note">Everything stays on this phone.</span></div>
 
-  <div class="set-sec"><span class="set-h">About</span><div class="set-group">
-   ${srow({icon:'phone',bg:'stone',label:'Add to Home Screen',sub:'In Safari: Share → Add to Home Screen'})}
-   ${srow({icon:'info',bg:'stone',label:'How Plot works',a:'go',arg:'meet'})}
-   ${srow({icon:'info',bg:'stone',label:'Version',value:'1.0 (demo)'})}
-  </div></div>
-  <div class="stack-s" style="gap:8px;margin-top:6px"><button class="btn logout${T.logoutArmed?' armed':''}" ${act('logout')}>${T.logoutArmed?'Tap again to log out':'Log out'}</button><span class="set-note center">${T.logoutArmed?'Your data stays saved on this phone.':(name?`Signed in as ${esc(name)}`:'Your data stays saved on this phone.')}</span></div>
-  <div class="stack-s" style="align-items:center;padding:8px 0 4px">${plot('Sleepy',44)}<span class="t-cap c-plum">Subscription Graveyard · made by Maya Walsh</span></div>
+  <button class="btn logout${T.logoutArmed?' armed':''}" ${act('logout')}>${T.logoutArmed?'Tap again to log out':'Log out'}</button>
+  <div class="stack-s" style="align-items:center;padding:8px 0 4px">${plot('Sleepy',40)}<span class="t-cap c-plum">Subscription Graveyard 1.0 · made by Maya Walsh</span></div>
   </div>${tabbar('settings')}`;}},
-editName:{render:()=>`<div class="content">
-  <button class="backlink" ${act('back','settings')}>←&nbsp; Settings</button><div class="center" style="align-self:center">${plot('Content',110,'bob')}</div><h2 class="t-l center">What should Plot call you?</h2>
-  <div class="field"><label for="nm">Name</label><input id="nm" value="${esc(S.profile.name)}" placeholder="Maya" autocomplete="given-name" maxlength="30"></div>
-  <div class="grow"></div><button class="btn primary" ${act('saveName')}>Save</button></div>`,
+editName:{render:()=>{const setup=!S.onboarded;return `<div class="content">
+  <button class="backlink" ${act('back',setup?'welcome':'settings')}>←&nbsp; ${setup?'Back':'Settings'}</button><div class="center" style="align-self:center">${plot('Content',110,'bob')}</div><h2 class="t-l center">What should Plot call you?</h2>
+  <div class="field"><label for="nm">Your first name</label><input id="nm" value="${esc(S.profile.name)}" placeholder="Maya" autocomplete="given-name" maxlength="30"></div>
+  <div class="grow"></div><button class="btn primary" ${act('saveName')}>${setup?'Continue':'Save'}</button>${setup?`<button class="linkbtn" ${act('go','add')}>Skip</button>`:''}</div>`;},
   mount(el){const i=$('#nm',el);i.focus({preventScroll:true});i.addEventListener('keydown',e=>{if(e.key==='Enter')ACT.saveName();});}},
 privacy:{render:()=>`<div class="content">
   <button class="backlink" ${act('back','settings')}>←&nbsp; Settings</button><div class="row between" style="align-items:flex-end"><h2 class="t-l">Privacy</h2>${plot('Sleepy',56)}</div>
@@ -766,20 +756,20 @@ sub:{render:()=>{const s=getSub(T.subId);if(!s)return SCREENS.home.render();cons
   const addonCard=`<div class="card thick" style="gap:12px"><span class="t-cap c-dirt">ADD-ONS INSIDE ${esc(s.name.toUpperCase())}</span>
   ${tAds.map(t=>{const d=trialDaysLeft(t);return `<button class="addon" style="text-align:left" ${act('openTrial',t.id)}><span class="logo-tile sm" style="background:var(--pumpkin);color:var(--ink)">${esc(letter(t.name))}</span><span class="stack-s grow" style="gap:2px;min-width:0"><span class="t-strong">${esc(t.name)}</span><span class="t-cap c-plum">Free trial · then ${m(t.price)}/mo</span></span><span class="chip bg-pumpkin">${d<=0?'Charges today':d===1?'Charges tomorrow':`Charges in ${d} days`}</span></button>`;}).join('')}
   ${ads.length||tAds.length?ads.map(a=>`<div class="addon"><span class="logo-tile sm">${esc(letter(a.name))}</span><span class="stack-s grow" style="gap:2px;min-width:0"><span class="t-strong">${esc(a.name)}</span><span class="t-cap c-plum">${m(a.price)}/${a.cadence==='yearly'?'yr':'mo'} · inside ${esc(s.name)}</span></span>${T.addonArmed===a.id?'':`<button class="btn ghost fit sm" ${act('armAddon',a.id)}>Bury</button>`}</div>
-   ${T.addonArmed===a.id?`<div class="card dash" style="gap:8px"><span class="t-dp">Cancel it on ${esc(s.name)}’s add-on page.</span><a class="btn light sm" href="${esc(addonCancelUrl(s.name,a.name))}" target="_blank" rel="noopener noreferrer">Open ${esc(s.name)} add-ons ↗</a><div class="row" style="gap:8px"><button class="btn ghost sm" ${act('armAddon','')}>Never mind</button><button class="btn bury sm" ${act('buryAddon',a.id)}>I cancelled it</button></div></div>`:''}`).join('')
+   ${T.addonArmed===a.id?`<div class="card dash" style="gap:8px"><span class="t-sm">Cancel it on ${esc(s.name)}’s add-on page.</span><a class="btn light sm" href="${esc(addonCancelUrl(s.name,a.name))}" target="_blank" rel="noopener noreferrer">Open ${esc(s.name)} add-ons ↗</a><div class="row" style="gap:8px"><button class="btn ghost sm" ${act('armAddon','')}>Never mind</button><button class="btn bury sm" ${act('buryAddon',a.id)}>I cancelled it</button></div></div>`:''}`).join('')
  :`<span class="t-body c-plum">${addonOptions(s.name)&&!addonOptions(s.name).length?`${esc(s.name)} doesn’t sell add-ons. Add extras here.`:`Paying for extras or trying a trial inside ${esc(s.name)}?`}</span>`}
   ${T.addonForm&&addonOptions(s.name)?.length?`<div class="addon-opts" role="group" aria-label="${esc(s.name)} add-ons">${addonOptions(s.name).filter(([n])=>!ads.some(a=>a.name===n)).map(([n,p])=>`<button type="button" class="optchip" data-pick="${esc(n)}" data-price="${p}">${esc(n)} <b>${m(p)}</b></button>`).join('')}</div>`:''}
   ${T.addonForm?`<div class="seg" role="group" aria-label="Paying or free trial">${[[false,'Paying'],[true,'Free trial']].map(([v,l])=>`<button type="button" aria-pressed="${!!T.addonTrial===v}" ${act(v?'addonAsTrial':'addonAsPaying')}>${l}</button>`).join('')}</div><div class="row" style="gap:8px;align-items:flex-end"><div class="field grow"><label for="aName">${T.addonTrial?'Trial':'Add-on'}</label><input id="aName" placeholder="Or type your own" autocomplete="off"></div><div class="field" style="width:96px"><label for="aPrice">${T.addonTrial?'Then':'Price'}</label><input id="aPrice" placeholder="10.99" inputmode="decimal" autocomplete="off"></div></div>${T.addonTrial?`<div class="field"><label for="aEnds">Trial ends</label><input id="aEnds" type="date" value="${addDays(today(),7)}" min="${today()}"></div>`:''}<div class="row" style="gap:8px"><button class="btn ghost sm" ${act('toggleAddonForm')}>Cancel</button><button class="btn primary sm" ${act('saveAddon')}>Add it</button></div>`
    :`<div class="addpair"><button class="addrow" ${act('toggleAddonForm')}><b>+</b> Add-on</button><button class="addrow" ${act('openTrialForm')}>${ghostSvg(16)} Free trial</button></div>`}
-  ${ads.length?`<span class="t-dp" style="border-top:1.5px dashed var(--stone);padding-top:10px">${m(price)} a ${s.cadence==='yearly'?'year':'month'} in total.</span>`:''}</div>`;
+  ${ads.length?`<span class="t-sm" style="border-top:1.5px dashed var(--stone);padding-top:10px">${m(price)} a ${s.cadence==='yearly'?'year':'month'} in total.</span>`:''}</div>`;
   const meter=r?{barely:10,sometimes:40,constantly:95}[s.rating]:0;
-  return `<div class="content"><button class="backlink subhead" ${act('back','home')} aria-label="Back to Dashboard">←&nbsp;<span class="logo-tile" style="background:${svcColor(s.name)};color:${svcInk(s.name)}" aria-hidden="true">${esc(letter(s.name))}</span><span>${esc(s.name)}</span></button>${s.plan||s.members?`<span class="t-cap c-plum" style="margin-top:-10px">${s.plan?esc(s.plan)+(s.was?` · was ${m(s.was.price)}`:''):''}${s.members?' · includes '+s.members.map(esc).join(', '):''}</span>`:''}
-  ${r?`<div class="card thick" style="padding:22px 24px;gap:8px"><span class="t-cap c-dirt">COST PER USE · ${esc(s.name.toUpperCase())}</span><span class="t-dl">${s.uses?'':'about '}${m(cpu)} / use</span><span class="t-dp c-plum">${m(price)} a month${ads.length?' with add-ons':''}${s.uses?`, used ${uses} time${uses>1?'s':''}.`:' · estimate'}</span><label class="uses"><span>Times used this month</span><input id="usesIn" type="number" min="0" max="999" inputmode="numeric" value="${s.uses||''}" placeholder="${r.uses}"></label><div class="meter"><i style="width:${meter}%"></i></div><span class="t-cap c-dirt">Worth-it meter: ${meter<35?'low':meter<70?'meh':'high'}</span></div>`
-  :`<div class="card thick" style="gap:10px"><span class="t-cap c-dirt">COST PER USE · ${esc(s.name.toUpperCase())}</span><span class="t-body">How much did you use it?</span>${['barely','sometimes','constantly'].map(k=>`<button class="ratechip" ${act('rateOne',k)}><i class="${RATE[k].cls}"></i>${k==='barely'?'Barely touched it':k==='sometimes'?'Here and there':'Couldn’t live without it'}</button>`).join('')}</div>`}
+  return `<div class="content"><button class="backlink subhead" ${act('back','home')} aria-label="Back to Home">←&nbsp;<span class="logo-tile" style="background:${svcColor(s.name)};color:${svcInk(s.name)}" aria-hidden="true">${esc(letter(s.name))}</span><span>${esc(s.name)}</span></button>${s.plan||s.members?`<span class="t-cap c-plum" style="margin-top:-10px">${s.plan?esc(s.plan)+(s.was?` · was ${m(s.was.price)}`:''):''}${s.members?' · includes '+s.members.map(esc).join(', '):''}</span>`:''}
+  ${r?`<div class="card thick" style="padding:22px 24px;gap:8px"><span class="t-cap c-dirt">COST PER USE · ${esc(s.name.toUpperCase())}</span><span class="t-dl">${s.uses?'':'about '}${m(cpu)} / use</span><span class="t-sm c-plum">${m(price)} a month${ads.length?' with add-ons':''}${s.uses?`, used ${uses} time${uses>1?'s':''}.`:' · estimate'}</span><label class="uses"><span>Times used this month</span><input id="usesIn" type="number" min="0" max="999" inputmode="numeric" value="${s.uses||''}" placeholder="${r.uses}"></label><div class="meter"><i style="width:${meter}%"></i></div><span class="t-cap c-dirt">Worth-it meter: ${meter<35?'low':meter<70?'meh':'high'}</span></div>`
+  :''}
   ${ads.length||tAds.length||T.addonForm?addonCard:''}
   ${(()=>{const all=bestTips().filter(t=>t.subs.includes(s.name));if(all.length)return tipCard(all[0],all[0].subs.length>1)+(all.length>1?`<button class="linkbtn" style="align-self:flex-start" ${act('openInbox')}>${all.length-1} more way${all.length>2?'s':''} to save on ${esc(s.name)} →</button>`:'');
    const any=(DISCOUNTS[canon(s.name)]||[]).length;if(any&&!myWho().length)return `<button class="card dash hint" style="text-align:left;gap:4px" ${act('go','discounts')}><span class="t-strong">Student, teacher or military?</span><span class="t-cap c-plum">See if ${esc(s.name)} is cheaper for you.</span></button>`;return '';})()}
-  ${s.charges?.length?`<div class="card thick" style="gap:12px"><span class="t-cap c-dirt">CHARGES · LAST 6 MONTHS</span>${(()=>{const paidMonths=months.filter(x=>x[1]);T.sameCharge=paidMonths.length>1&&paidMonths.every(x=>Math.abs(x[1]-paidMonths[0][1])<.01);return T.sameCharge?`<span class="t-dp">${m(paidMonths[0][1])} every month.</span>`:'';})()}<div class="bars">${months.map(([mo,v,isNow],i)=>`<div>${T.sameCharge?'':`<span class="bamt">${v?m(v).replace('.00',''):''}</span>`}<span class="b${isNow?' now':''}${v?'':' zero'}" style="height:${Math.max(6,v/mx*84)}px;animation-delay:${i*.07}s"></span><span class="t-cap c-plum">${mo}</span></div>`).join('')}</div></div>`:''}
+  ${s.charges?.length?`<div class="card thick" style="gap:12px"><span class="t-cap c-dirt">CHARGES · LAST 6 MONTHS</span>${(()=>{const paidMonths=months.filter(x=>x[1]);T.sameCharge=paidMonths.length>1&&paidMonths.every(x=>Math.abs(x[1]-paidMonths[0][1])<.01);return T.sameCharge?`<span class="t-dp">${m(paidMonths[0][1])} every month.</span>`:'';})()}<div class="bars">${months.map(([mo,v,isNow],i)=>`<div><span class="b${isNow?' now':''}${v?'':' zero'}" style="height:${Math.max(6,v/mx*84)}px;animation-delay:${i*.07}s"></span><span class="t-cap c-plum">${mo}</span></div>`).join('')}</div></div>`:''}
   <div class="row" style="gap:8px;align-items:stretch"><div class="stat"><span class="t-cap c-plum">Paid in ${yr}</span><span class="t-title">${s.charges?.length?m(paid):'—'}</span></div><div class="stat"><span class="t-cap c-plum">Charges</span><span class="t-title">${s.charges?.length?count:'—'}</span></div><div class="stat"><span class="t-cap c-plum">Next charge</span><span class="t-title">${s.next?fmtDay(s.next):'—'}</span></div></div>
   ${ads.length||tAds.length||T.addonForm?'':`<div class="addpair"><button class="addrow" ${act('toggleAddonForm')}><b>+</b> Add-on</button><button class="addrow" ${act('openTrialForm')}>${ghostSvg(16)} Free trial</button></div>`}
   <div class="grow"></div><div class="row" style="gap:8px"><button class="btn ghost" ${act('back','home')}>Keep it</button><button class="btn bury" ${act('buryOne',s.id)}>Bury it</button></div>
@@ -789,15 +779,15 @@ sub:{render:()=>{const s=getSub(T.subId);if(!s)return SCREENS.home.render();cons
 
 /* ---------- check-in ---------- */
 intro:{render:()=>{const done=S.checkins[monthKey()];if(done&&S.subs.length){const n=new Date();const next=new Date(n.getFullYear(),n.getMonth()+1,1);const left=daysBetween(today(),isoOf(next));const FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  return `<div class="content mid"><button class="backlink" style="align-self:flex-start" ${act('back','home')}>←&nbsp; Dashboard</button><div class="grow"></div>${plot('Sleepy',170,'bob')}<h2 class="t-l">Check-in done for ${FULL[n.getMonth()]}.</h2>
+  return `<div class="content mid"><button class="backlink" style="align-self:flex-start" ${act('back',T.introBack||'home')}>←&nbsp; ${T.introBack?'Settings':'Home'}</button><div class="grow"></div>${plot('Sleepy',170,'bob')}<h2 class="t-l">Check-in done for ${FULL[n.getMonth()]}.</h2>
   <p class="t-body c-plum">Next one opens ${FULL[next.getMonth()]} 1.</p>
   <div class="grow"></div><button class="btn primary" ${act('go','verdict')}>See this month’s verdict</button></div>`;}
-  return S.subs.length?`<div class="content mid"><button class="backlink" style="align-self:flex-start" ${act('back','home')}>←&nbsp; Dashboard</button><div class="grow"></div>
-  <div class="bob">${plot('Content',190)}</div><h2 class="t-l">It’s that time.</h2>
+  return S.subs.length?`<div class="content mid"><button class="backlink" style="align-self:flex-start" ${act('back',T.introBack||'home')}>←&nbsp; ${T.introBack?'Settings':'Home'}</button><div class="grow"></div>
+  <div class="bob">${plot('Content',190)}</div><h2 class="t-l">Time for your monthly check-in.</h2>
   <p class="t-body c-plum">How much did you use each?</p>
   <span class="t-cap c-plum" style="font-size:13px">${S.subs.length} subscription${S.subs.length>1?'s':''} · about ${Math.max(1,Math.round(S.subs.length*12/60))} minute${S.subs.length*12/60>1.5?'s':''}</span><div class="grow"></div>
   <button class="btn primary" ${act('startCheckin')}>Begin check-in</button><button class="btn ghost" ${act('remindTonight')}>Remind me tonight</button></div>`
-  :`<div class="content mid"><button class="backlink" style="align-self:flex-start" ${act('back','home')}>←&nbsp; Dashboard</button><div class="grow"></div>${plot('Sleepy',150)}<h2 class="t-m">Nothing to check in on.</h2><p class="t-body c-plum">Add a subscription first.</p><div class="grow"></div></div>`;}},
+  :`<div class="content mid"><button class="backlink" style="align-self:flex-start" ${act('back',T.introBack||'home')}>←&nbsp; ${T.introBack?'Settings':'Home'}</button><div class="grow"></div>${plot('Sleepy',150)}<h2 class="t-m">Nothing to check in on.</h2><p class="t-body c-plum">Add a subscription first.</p><div class="grow"></div></div>`;}},
 swipe:{render:()=>`<div class="content" style="gap:14px">
   <div class="row"><button aria-label="Close check-in" ${act('back','home')} style="font-size:26px;font-weight:700;line-height:1;padding:4px">×</button><div class="progress"><i id="prog" style="width:${T.deckIndex/T.deck.length*100}%"></i></div><span class="t-cap" style="font-weight:700;font-size:13px" id="progTxt">${Math.min(T.deckIndex+1,T.deck.length)} of ${T.deck.length}</span></div>
   <div class="deck" id="deck"><div class="ghostcard g2"></div><div class="ghostcard g1"></div></div>
@@ -808,33 +798,34 @@ swipe:{render:()=>`<div class="content" style="gap:14px">
   mount(el){drawCard(el);}},
 verdict:{render:()=>{const kept=T.keptNow||[];const worth=S.subs.filter(s=>s.rating==='constantly'),thin=S.subs.filter(s=>s.rating==='sometimes'),barely=S.subs.filter(s=>s.rating==='barely'),shall=barely.filter(s=>!kept.includes(s.id));const save=shall.reduce((a,s)=>a+yearlyCost(s),0);
   return `<div class="content"><div class="row between" style="align-items:flex-end"><h2 class="t-l">The verdict.</h2>${plot(shall.length?'Alarmed':'Resurrected',60)}</div>
-  <div class="stack stagger">
-  <div class="card thick" style="background:var(--moss)"><span class="t-title">Worth it (${worth.length})</span><span class="t-cap" style="font-size:13px">${worth.map(s=>esc(s.name)).join(' · ')||'None this month.'}</span></div>
-  <div class="card thick" style="background:var(--candle)"><span class="t-title">On thin ice (${thin.length})</span><span class="t-cap" style="font-size:13px">${thin.map(s=>`${esc(s.name)} ${m(withAddons(s))}/mo`).join(' · ')||'None this month.'}</span></div>
-  <div class="card dash" style="gap:10px"><span class="t-title">Shall we? (${barely.length})</span>${barely.length?barely.map(s=>{const k=kept.includes(s.id);return `<div class="row${k?' keptrow':''}"><span class="logo-tile dim">${esc(letter(s.name))}</span><span class="stack-s grow" style="gap:2px;min-width:0"><span class="t-strong">${esc(s.name)}</span><span class="t-cap c-plum">${k?'Kept for now':`Barely touched · ${m(withAddons(s))}/mo${addonsOf(s).length?' with add-ons':''}`}</span></span>${k?`<button class="btn ghost fit sm" ${act('unkeep',s.id)}>Undo</button>`:`<button class="btn bury fit sm" ${act('buryOne',s.id)}>Bury</button>`}</div>`;}).join(''):`<span class="t-dp">Nothing to bury.</span>`}</div></div>
-  <div class="grow"></div>${shall.length?`<p class="t-dp center">Burying ${shall.length===1?'it':shall.length===2?'both':'all '+shall.length} saves ${m(save)} a year.</p><button class="btn bury" ${act('buryAll')}>${shall.length===1?'Bury it':shall.length===2?'Bury both':'Bury all '+shall.length}</button>`:''}
-  ${(()=>{const {total,best}=tipsTotal();return total>0?`<button class="card savecard" ${act('openInbox')}><span class="stack-s grow" style="gap:2px;text-align:left"><span class="t-strong">${m(total)} a year in cheaper plans.</span><span class="t-cap">${tipsParts(best)}</span></span>${chev}</button>`:'';})()}
+  <div class="vlist stagger">
+  <div class="vsec"><span class="vhead"><i class="bg-moss"></i>Worth it <b>${worth.length}</b></span><span class="t-cap c-plum">${worth.map(s=>esc(s.name)).join(' · ')||'None this month.'}</span></div>
+  <div class="vsec"><span class="vhead"><i class="bg-candle"></i>On thin ice <b>${thin.length}</b></span><span class="t-cap c-plum">${thin.map(s=>`${esc(s.name)} ${m(withAddons(s))}/mo`).join(' · ')||'None this month.'}</span></div>
+  <div class="vsec"><span class="vhead"><i class="bg-pumpkin"></i>Barely used <b>${barely.length}</b></span>${barely.length?barely.map(s=>{const k=kept.includes(s.id);return `<div class="row${k?' keptrow':''}" style="gap:12px"><span class="logo-tile sm dim">${esc(letter(s.name))}</span><span class="stack-s grow" style="gap:2px;min-width:0"><span class="t-strong">${esc(s.name)}</span><span class="t-cap c-plum">${k?'Kept for now':`${m(withAddons(s))}/mo${addonsOf(s).length?' with add-ons':''}`}</span></span>${k?`<button class="linkbtn" ${act('unkeep',s.id)}>Undo</button>`:''}</div>`;}).join(''):`<span class="t-cap c-plum">Nothing to bury.</span>`}</div>
+  </div>
+  ${(()=>{const {total}=tipsTotal();return total>0?`<button class="slimrow" ${act('openInbox')}><span>Cheaper plans</span><span class="row" style="gap:6px"><span class="chip bg-moss" style="font-weight:700">${m(total)}/yr</span>${chev}</span></button>`:'';})()}
+  <div class="grow"></div>${shall.length?`<p class="t-body center c-plum">Burying ${shall.length===1?'it':shall.length===2?'both':'all '+shall.length} saves ${m(save)} a year.</p><button class="btn bury" ${act('buryAll')}>${shall.length===1?'Bury it':shall.length===2?'Bury both':'Bury all '+shall.length}</button>`:''}
   <button class="btn ghost" ${act('back','home')}>Done for now</button></div>`;}},
 
 /* ---------- trial alert ---------- */
-trial:{night:true,render:()=>{const t=getTrial(T.trialId);if(!t)return SCREENS.home.render();return `<div class="content mid"><button class="backlink c-bone" style="align-self:flex-start" ${act('back','home')}>←&nbsp; Dashboard</button>
+trial:{night:true,render:()=>{const t=getTrial(T.trialId);if(!t)return SCREENS.home.render();return `<div class="content mid"><button class="backlink c-bone" style="align-self:flex-start" ${act('back','home')}>←&nbsp; Home</button>
   <span class="t-cap c-blush">FREE TRIAL ENDING</span>${plot('Alarmed',170)}<span class="t-xl c-pumpkin" id="cd" style="font-variant-numeric:tabular-nums">--:--:--</span>
   <span class="t-body c-stone">until ${esc(tName(t))} charges you ${m(t.price)}/mo</span>
-  <div class="card" style="background:var(--ink);border:0;width:100%"><span class="t-dp c-bone">${t.source==='bank'?`Plot found this trial in your bank on ${fmtDay(t.started)}.`:`You added this trial. It ends ${fmtDay(t.ends)}.`}</span></div>
+  <div class="card" style="background:var(--ink);border:0;width:100%"><span class="t-sm c-bone">${t.source==='bank'?`Plot found this trial in your bank on ${fmtDay(t.started)}.`:`You added this trial. It ends ${fmtDay(t.ends)}.`}</span></div>
   <div class="grow"></div><button class="btn bury" ${act('cancelTrial',t.id)}>Cancel the trial</button><button class="btn ghost" ${act('letCharge',t.id)}>Let it charge</button><button class="linkbtn c-stone" ${act('snooze',t.id)}>Remind me tomorrow</button></div>`;},
   mount(el){const t=getTrial(T.trialId);if(!t)return;const cd=$('#cd',el);const tick=()=>{const s=Math.max(0,Math.round((trialEnds(t)-Date.now())/1000));const h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;cd.textContent=`${h}:${pad(mi)}:${pad(se)}`;cd.style.fontSize=h>=100?'48px':'';};tick();const i=setInterval(tick,1000);return()=>clearInterval(i);}},
 
 /* ---------- bury flow ---------- */
 sheet:{night:true,render:()=>{const s=target();if(!s)return SCREENS.home.render();const ads=[...addonsOf(s),...(T.target?.kind==='trial'?[]:trialsIn(s))];const yearly=yearlyCost(s);
   const line=s.rating==='barely'?`${esc(s.name)} barely got used this month. Shall we?`:s.rating==='sometimes'?`${esc(s.name)} only gets used here and there. Shall we?`:`${esc(s.name)} costs ${m(s.price)} a ${s.cadence==='yearly'?'year':'month'}. Shall we?`;
-  return `<div class="backdrop"></div><div class="content" style="padding:0;justify-content:flex-end"><div class="sheet"><div class="handle"></div>${plot('Sleepy',110)}<h2 class="t-m">${line}</h2><p class="t-dp c-plum">Saves ${m(yearly)} a year.${ads.length?` ${ads.map(a=>esc(a.name)).join(' and ')} go${ads.length>1?'':'es'} too.`:''}</p>
+  return `<div class="backdrop"></div><div class="content" style="padding:0;justify-content:flex-end"><div class="sheet"><div class="handle"></div>${plot('Sleepy',110)}<h2 class="t-m">${line}</h2><p class="t-sm c-plum">Saves ${m(yearly)} a year.${ads.length?` ${ads.map(a=>esc(a.name)).join(' and ')} go${ads.length>1?'':'es'} too.`:''}</p>
   <div class="card stack-s" style="width:100%;border-color:var(--stone);gap:8px"><span class="t-body">1&nbsp;&nbsp; We open ${esc(s.name)}’s cancel page</span><span class="t-body">2&nbsp;&nbsp; You hit cancel there</span><span class="t-body">3&nbsp;&nbsp; Plot buries it</span></div>
   <button class="btn bury" ${act('go','handoff')}>Bury it</button><button class="btn ghost" ${act('keepIt')}>Keep it (for now)</button></div></div>`;}},
 handoff:{render:()=>{const s=target();if(!s)return SCREENS.home.render();const via=s.parent;const apple=!via&&CATALOG[s.name]?.apple;const direct=via?true:hasDirectCancel(s.name);const url=via?addonCancelUrl(via,s.name):cancelUrl(s.name);
   return `<div class="content mid"><div style="height:8px"></div>${plot('Content',140,'bob')}
   <h2 class="t-l">Off to ${esc(via||s.name)}’s ${via?'add-ons':'cancel'} page.</h2><p class="t-body c-plum">Come back when it’s done.</p>
   <div class="card" style="width:100%;gap:10px"><span class="t-cap c-dirt">WHAT TO EXPECT</span>${via?`<span class="t-body">1&nbsp;&nbsp; Log in to ${esc(via)}</span><span class="t-body">2&nbsp;&nbsp; Find ${esc(s.name)} in your add-ons or channels</span><span class="t-body">3&nbsp;&nbsp; Cancel it. ${esc(via)} itself stays.</span>`:apple?`<span class="t-body">1&nbsp;&nbsp; This opens your Apple subscriptions</span><span class="t-body">2&nbsp;&nbsp; Tap ${esc(s.name)} → Cancel subscription</span>`:`<span class="t-body">1&nbsp;&nbsp; Log in to ${esc(s.name)}</span><span class="t-body">2&nbsp;&nbsp; Account → Cancel subscription</span><span class="t-body">3&nbsp;&nbsp; Say no to the “stay” offer</span>`}${direct?'':`<span class="t-cap c-plum">Opens a search for the cancel steps.</span>`}</div>
-  <div class="card" style="width:100%;background:var(--blush)"><span class="t-dp">${esc(s.name)} will offer you a discount. Plot says stay strong.</span></div>
+  <div class="card" style="width:100%;background:var(--blush)"><span class="t-sm">${esc(s.name)} will offer you a discount. Plot says stay strong.</span></div>
   <div class="grow"></div>
   <a class="btn bury" href="${esc(url)}" target="_blank" rel="noopener noreferrer" ${act('leftForCancel')}>Open ${esc(via||s.name)} ↗</a>
   <button class="btn ${T.pendingReturn?'primary':'ghost'}" ${act(T.pendingReturn?'go':'neverMind','didwork')}>${T.pendingReturn?'I’m back':'Never mind'}</button>${T.pendingReturn?`<button class="linkbtn" ${act('neverMind')}>Never mind</button>`:''}</div>`;}},
@@ -843,14 +834,14 @@ didwork:{render:()=>{const s=target();if(!s)return SCREENS.home.render();return 
   <div class="grow"></div><button class="btn bury" ${act('confirmBury')}>Yes, it’s cancelled</button><button class="btn ghost" ${act('notYet')}>Not yet, remind me ${esc(dayWord(remindFor(T.target.kind,s)))}</button><button class="linkbtn" ${act('neverMind')}>I changed my mind</button></div>`;}},
 reminder:{render:()=>{const s=target()||{name:'It'};const isTrial=T.target?.kind==='trial';const at=s.remindAt||remindFor(T.target?.kind,s);const w=dayWord(at);return `<div class="content mid"><div class="grow"></div>${plot('Sleepy',170)}
   <h2 class="t-l">Plot will check back ${esc(w)}.</h2><p class="t-body c-plum">${isTrial?`Charges ${m(s.price||0)} on ${fmtDay(s.ends)}.`:`It stays on your list until it’s gone.`}</p>
-  <div class="card dash" style="width:100%"><span class="t-dp">${isTrial?`Free until ${fmtDay(s.ends)}.`:`${esc(s.name)} still costs ${m(s.price||0)} a month.`}</span></div>
-  <div class="grow"></div><button class="btn primary" ${act('back','home')}>Back to Dashboard</button></div>`;}},
+  <div class="card dash" style="width:100%"><span class="t-sm">${isTrial?`Free until ${fmtDay(s.ends)}.`:`${esc(s.name)} still costs ${m(s.price||0)} a month.`}</span></div>
+  <div class="grow"></div><button class="btn primary" ${act('back','home')}>Back to Home</button></div>`;}},
 rip:{night:true,render:()=>{const g=T.buried;if(!g)return SCREENS.graveyard.render();const next=T.queue.length?getSub(T.queue[0]):null;const yearly=T.buriedYearly||(g.cadence==='yearly'?g.price:g.price*12);
   const fx=fxFor(g.name);
   return `<div class="content mid"><div style="height:10px"></div><div class="ripstage">${tomb(g,1.1,'rising',false)}<span class="dropper" style="background:${svcColor(g.name)};color:${svcInk(g.name)}">${esc(letter(g.name))}</span><span class="bats" aria-hidden="true">${BATS.map((b,k)=>`<span class="bat" style="--bx:${b.x}px;--by:${b.y}px;--bd:${b.d}s;--bs:${b.s}">${bat(g.name,b.lead)}</span>`).join('')}</span><div class="fxhost" id="fxRip"></div></div><div class="dustwrap" id="dust"></div><span class="chip bg-moss" style="font-size:16px;padding:4px 12px;margin-top:-4px;animation:pop .45s cubic-bezier(.3,1.6,.5,1) 1.75s both">+${m(yearly)} a year</span>
-  <h2 class="t-l c-bone">Rest in peace, ${esc(g.name)}.</h2><p class="t-dp c-blush quip">${esc(fx.bury)}</p><p class="t-dp c-stone">${g.trial?`Never charged. ${m(g.price)}/mo saved.`:g.nextDue?`The next charge was due ${fmtDay(g.nextDue)}. Plot will count it as saved.`:`The savings counter starts now.`}</p>
+  <h2 class="t-l c-bone">Rest in peace, ${esc(g.name)}.</h2><p class="t-dp c-blush quip">${esc(fx.bury)}</p><p class="t-sm c-stone">${g.trial?`Never charged. ${m(g.price)}/mo saved.`:g.nextDue?`The next charge was due ${fmtDay(g.nextDue)}. Plot will count it as saved.`:`Plot starts counting what you save.`}</p>
   <div class="card" style="width:100%;background:var(--ink);border:0;gap:2px"><span class="t-cap c-blush">NOW SAVING</span><span class="t-l c-moss">+${m(fromNowMonthly())}/mo</span></div>
-  <div class="grow"></div>${next?`<button class="btn bury" ${act('nextBury')}>Next: bury ${esc(next.name)}</button>`:''}<button class="btn light" ${act('tab','graveyard')}>See the Graveyard</button><button class="btn ghost" ${act('back','home')}>Back to Dashboard</button></div>`;},
+  <div class="grow"></div>${next?`<button class="btn bury" ${act('nextBury')}>Next: bury ${esc(next.name)}</button>`:''}<button class="btn light" ${act('tab','graveyard')}>See the Graveyard</button><button class="btn ghost" ${act('back','home')}>Back to Home</button></div>`;},
   mount(el){const d=$('#dust',el);const t=setTimeout(()=>{for(let i=0;i<10;i++){const p=document.createElement('i');p.className='dust';const a=Math.PI*(i/9);p.style.left=`calc(50% + ${Math.cos(a)*30-5}px)`;p.style.top='-30px';p.style.setProperty('--dx',`${Math.cos(a)*90}px`);p.style.setProperty('--dy',`${-Math.sin(a)*40-10}px`);d.appendChild(p);}},motionOK()?750:0);
    const t2=burstFx($('#fxRip',el),T.buried?.name,{delay:1350});return()=>{clearTimeout(t);clearTimeout(t2);};}},
 
@@ -873,17 +864,27 @@ tomb:{night:true,render:()=>{const g=S.graves.find(x=>x.id===T.tombId);if(!g)ret
   <p class="epitaph">Here lies ${esc(g.name)}${g.via?`, once of ${esc(g.via)}`:''}${graveKids(g).length?`, along with ${graveKids(g).map(k=>esc(k.name)).join(' and ')}`:''}. ${esc(fxFor(g.name).bury)}</p>
   <div class="row" style="gap:8px;align-items:stretch"><div class="stat"><span class="t-cap c-stone">${g.source==='bank'?'Cancelled':'Saved so far'}</span><span class="t-m c-moss">${g.source==='bank'?'Before Plot':m(savedWithKids(g))}</span></div><div class="stat"><span class="t-cap c-stone">Resting for</span><span class="t-m c-bone">${Math.max(0,daysBetween(g.buriedAt.slice(0,10),today()))} days</span></div></div>
   <div class="card dash" style="border-color:var(--stone);background:transparent"><span class="t-title c-bone">Comebacks</span><span class="t-cap c-stone" style="font-size:13px">${b&&b.res?`Buried ${b.buried}× · Resurrected ${b.res}×`:'Buried once. Never came back.'}</span>${b&&b.res?``:''}</div>
-  <div class="grow"></div><button class="btn res" ${act('resurrect',g.id)}>Resurrect</button><span class="t-cap c-stone center">${g.source==='bank'?'Cancelled before Plot. Not in your savings.':'Stops the savings counter.'}</span><button class="btn ghost" ${act('tab','graveyard')}>Leave it in peace</button></div>`;}},
+  <div class="grow"></div><button class="btn res" ${act('resurrect',g.id)}>Resurrect</button><span class="t-cap c-stone center">${g.source==='bank'?'Cancelled before Plot. Not in your savings.':'It will stop counting as saved.'}</span><button class="btn ghost" ${act('tab','graveyard')}>Leave it in peace</button></div>`;}},
+rehandoff:{render:()=>{const g=S.graves.find(x=>x.id===T.reviveId);if(!g)return SCREENS.graveyard.render();
+  return `<div class="content mid"><div style="height:8px"></div>${plot('Content',140,'bob')}
+  <h2 class="t-l">Off to ${esc(g.name)} to sign back up.</h2><p class="t-body c-plum">Come back when it’s done. Plot will put it back on your list.</p>
+  <div class="card" style="width:100%;gap:10px"><span class="t-cap c-dirt">WHAT TO EXPECT</span><span class="t-body">1&nbsp;&nbsp; Log in to ${esc(g.name)}</span><span class="t-body">2&nbsp;&nbsp; Pick a plan and sign up again</span><span class="t-body">3&nbsp;&nbsp; Come back here</span></div>
+  <div class="grow"></div>
+  <a class="btn res" href="${esc(homeUrl(g.name))}" target="_blank" rel="noopener noreferrer" ${act('leftForResub')}>Open ${esc(g.name)} ↗</a>
+  <button class="btn ${T.pendingReturn?'primary':'ghost'}" ${act(T.pendingReturn?'go':'resubNever',T.pendingReturn?'didres':'')}>${T.pendingReturn?'I’m back':'Never mind'}</button>${T.pendingReturn?`<button class="linkbtn" ${act('resubNever')}>Never mind</button>`:''}</div>`;}},
+didres:{render:()=>{const g=S.graves.find(x=>x.id===T.reviveId);if(!g)return SCREENS.graveyard.render();return `<div class="content mid"><div class="grow"></div>${plot('Alarmed',170)}
+  <h2 class="t-l">Did it work?</h2><p class="t-body c-plum">Are you signed back up to ${esc(g.name)}?</p>
+  <div class="grow"></div><button class="btn res" ${act('confirmResurrect')}>Yes, I’m signed up</button><button class="btn ghost" ${act('resubNotYet')}>Not yet</button><button class="linkbtn" ${act('resubNever')}>I changed my mind</button></div>`;}},
 back:{render:()=>{const g=T.revived;if(!g)return SCREENS.home.render();const b=bounce(g.name);
 const fx=fxFor(g.name);
   return `<div class="content mid"><div class="grow"></div><div class="climb" aria-hidden="true">
    <div class="climb-stone"><span>R.I.P.</span></div>
    <div class="climb-well"><div class="climber"><div class="zsway">${zombie(g.name)}</div></div></div>
    <div class="climb-dirt"></div><div class="fxhost" id="fxBack"></div><div class="fxhost low" id="dirtBack"></div></div>
-  <h2 class="t-l">${esc(g.name)} is back.</h2><p class="t-dp c-dirt quip">${esc(fx.back)}</p><p class="t-body c-plum">Comeback #${b.res}. Savings paused.</p>
-  <div class="grow"></div><a class="btn res" href="${esc(homeUrl(g.name))}" target="_blank" rel="noopener noreferrer">Re-subscribe on ${esc(g.name)} ↗</a><button class="btn ghost" ${act('back','home')}>Back to Dashboard</button></div>`;},
+  <h2 class="t-l">${esc(g.name)} is back.</h2><p class="t-dp c-dirt quip">${esc(fx.back)}</p><p class="t-body c-plum">Comeback #${b.res}. It’s on your list again and no longer counts as saved.</p>
+  <div class="grow"></div><button class="btn primary" ${act('back','home')}>See it on your list</button></div>`;},
   mount(el){const n=T.revived?.name;const a=dirtFx($('#dirtBack',el),{delay:350,n:8,spread:70}),b=dirtFx($('#dirtBack',el),{delay:1000,n:14}),c=burstFx($('#fxBack',el),n,{delay:1500});return()=>{clearTimeout(a);clearTimeout(b);clearTimeout(c);};}},
-log:{render:()=>{T.gView='log';return SCREENS.graveyard.render();},mount:el=>SCREENS.graveyard.mount?.(el)}
+log:{night:true,render:()=>{T.gView='log';return SCREENS.graveyard.render();},mount:el=>SCREENS.graveyard.mount?.(el)}
 };
 
 /* =========================================================================
@@ -949,7 +950,7 @@ const ACT={
  saveManual(again){const el=cur.el;const name=$('#fName',el).value.trim();const price=parseFloat($('#fPrice',el).value.replace(/[^0-9.]/g,''));
   if(!name){toast('Give it a name first.');$('#fName',el).focus();return;}if(!(price>0)){toast('Add the price, like 15.99.');$('#fPrice',el).focus();return;}
   const cadence=$('[data-cycle][aria-pressed="true"]',el).dataset.cycle;
-  if($('#fTrial',el).getAttribute('aria-checked')==='true'){S.trials.push({id:uid(),name,price,ends:$('#fNext',el).value||addDays(today(),7),warn:'48',started:today(),source:'manual'});save();toast(`Plot is watching the ${name} trial.`);if(again==='again')rerender();else go(S.onboarded?'home':'trials');return;}
+  if($('#fTrial',el).getAttribute('aria-checked')==='true'){S.trials.push({id:uid(),name,price,ends:$('#fNext',el).value||addDays(today(),7),warn:'48',started:today(),source:'manual'});save();toast(`Plot will remind you before the ${name} trial charges.`);if(again==='again')rerender();else go(S.onboarded?'home':'trials');return;}
   const addons=[...el.querySelectorAll('#hAdd .optchip[aria-pressed="true"]')].map(b=>({id:uid(),name:b.dataset.name,price:+b.dataset.price,cadence:'monthly',first:today(),charges:[],source:'manual'}));
   const plan=$('[data-plan][aria-pressed="true"]',el)?.dataset.plan;const shown=T.prefill?.alt||name;
   S.subs.push({id:uid(),name:canon(name),...(plan&&T.prefill.plans.length>1?{plan}:{}),price,cadence,next:$('#fNext',el).value||null,last:null,first:today(),charges:[],addons,source:'manual',rating:null});save();
@@ -958,7 +959,7 @@ const ACT={
  removeTrial(id){S.trials=S.trials.filter(t=>t.id!==id);save();rerender();},
  saveTrial(){const el=cur.el;const name=$('#tName',el).value.trim();const ends=$('#tEnds',el).value;const price=parseFloat($('#tPrice',el).value.replace(/[^0-9.]/g,''));
   if(!name){toast('Which service is the trial for?');$('#tName',el).focus();return;}if(!ends){toast('Pick the day the trial ends.');return;}
-  S.trials.push({id:uid(),name,price:price>0?price:9.99,ends,warn:$('[data-warn][aria-pressed="true"]',el).dataset.warn,started:today(),source:'manual'});save();toast(`Plot is watching ${name}.`);go(S.onboarded?'home':'trials','back');},
+  S.trials.push({id:uid(),name,price:price>0?price:9.99,ends,warn:$('[data-warn][aria-pressed="true"]',el).dataset.warn,started:today(),source:'manual'});save();toast(`Added ${name}.`);go(S.onboarded?'home':'trials','back');},
  finishOnboard(){S.onboarded=true;save();go('home','fade');},
  skipToHome(){const saved=savedAccount();
   if(saved){S=saved;try{localStorage.removeItem(ACCOUNT_KEY);}catch{}S.onboarded=true;save();applyPrefs();T.lastTotal=undefined;toast(`Welcome back${S.profile.name?', '+S.profile.name:''}.`);go('home','fade');return;}
@@ -968,23 +969,16 @@ const ACT={
   S=blank();T.lastTotal=undefined;applyPrefs();go('welcome','fade');toast('Logged out.');},
  markTrial(id){const s=getSub(id);if(!s)return;S.subs=S.subs.filter(x=>x.id!==id);if(s.wasTrial){S.trials.push(s.wasTrial);T.justGhost=s.wasTrial.id;save();toast(`${s.name} is a ghost again.`);rerender();return;}const t={id:s.id,name:s.name,price:s.price,ends:s.next||addDays(today(),7),warn:'48',started:today(),source:s.source,fromSub:s};S.trials.push(t);T.justGhost=t.id;save();toast(`${s.name} is a ghost now.`);rerender();},
  unmarkTrial(id){const t=getTrial(id);if(!t)return;if(!t.fromSub){S.trials=S.trials.filter(x=>x.id!==id);const sub={id:t.id,name:t.name,price:t.price,cadence:'monthly',next:t.ends,last:null,first:t.started||today(),charges:[],source:t.source||'manual',rating:null,wasTrial:t};S.subs.push(sub);T.justGhost=sub.id;save();toast(`${t.name} is a paying subscription now.`);rerender();return;}S.trials=S.trials.filter(x=>x.id!==id);S.subs.push(t.fromSub);T.justGhost=t.fromSub.id;save();toast(`${t.name} is back to paying.`);rerender();},
- async enableNudges(_,btn){
-  if(!('Notification' in window)){toast('On iPhone, add Plot to your Home Screen first.');ACT.finishOnboard();return;}
-  btn.disabled=true;const p=await Notification.requestPermission().catch(()=>'denied');
-  if(p==='granted'){try{const reg=await navigator.serviceWorker?.ready;const body='About 2 minutes.';if(reg)await reg.showNotification('Monthly check-in is ready',{body,icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:'checkin'});else new Notification('Monthly check-in is ready',{body,icon:'/icons/icon-192.png'});}catch{}S.nudges=true;save();toast('Reminders on. Test sent.');}
-  else toast('Reminders are off in your phone’s settings.');
-  ACT.finishOnboard();},
  startCheckin(){if(S.checkins[monthKey()]){toast('You already checked in this month.');go('intro','fade');return;}T.deck=S.subs.map(s=>s.id);T.deckIndex=0;go('swipe');},
- saveName(){const v=($('#nm',cur.el)?.value||'').trim();S.profile.name=v;save();toast(v?`Plot will call you ${v}.`:'Name cleared.');go('settings','back');},
+ saveName(){const v=($('#nm',cur.el)?.value||'').trim();S.profile.name=v;save();if(!S.onboarded){go('add');return;}toast(v?`Plot will call you ${v}.`:'Name cleared.');go('settings','back');},
  async togglePref(k,btn){const on=!S.prefs[k];
   if(on&&(k==='checkinNudge'||k==='trialAlerts'||k==='dealAlerts')){if(!('Notification' in window)){toast('On iPhone, add Plot to your Home Screen first.');return;}const p=await Notification.requestPermission().catch(()=>'denied');if(p!=='granted'){toast('Notifications are off in your phone’s settings.');return;}}
   S.prefs[k]=on;save();applyPrefs();if(k==='dealAlerts'&&on)notifyDeals();btn.setAttribute('aria-checked',on);btn.querySelector('.toggle').setAttribute('aria-checked',on);},
  cycleWarn(){S.prefs.trialWarn=S.prefs.trialWarn==='week'?'48':'week';S.trials.forEach(t=>t.warn=S.prefs.trialWarn);save();rerender();},
  cycleSort(){S.prefs.sort=S.prefs.sort==='price'?'least':'price';save();rerender();},
  exportData(){const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),...S,bank:S.bank?{name:S.bank.name,mask:S.bank.mask,demo:!!S.bank.demo}:null},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`subscription-graveyard-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);toast('Saved your data as a file.');},
- reopenCheckin(){delete S.checkins[monthKey()];save();toast('This month’s check-in is open again.');go('intro','fade');},
+ reopenCheckin(){delete S.checkins[monthKey()];save();T.introBack='settings';toast('This month’s check-in is open again.');go('intro','fade');},
  rate(k){rate(k);},
- rateOne(k){const s=getSub(T.subId);if(s){s.rating=k;s.ratedAt=today();save();rerender();}},
  remindTonight(){toast('Plot will ask again tonight.');go('home','back');},
  startSwitch(id){const t=allTips().find(x=>x.id===id);if(!t||!t.sw)return;T.sw=t;T.pendingReturn=false;T.swReturn=cur.id==='discounts'?'discounts':cur.id==='deals'?'deals':cur.id==='sub'?'sub':cur.id==='savings'?'savings':'home';go('switchto');},
  leftForSwitch(){T.pendingReturn=true;setTimeout(()=>{if(cur.id==='switchto')rerender();},400);},
@@ -1010,8 +1004,8 @@ const ACT={
  toggleAddonForm(){T.addonForm=!T.addonForm;T.addonTrial=false;rerender();if(T.addonForm)setTimeout(()=>$('#aName',cur.el)?.focus({preventScroll:true}),50);},
  saveAddon(){const s=getSub(T.subId);if(!s)return;const el=cur.el;const name=$('#aName',el).value.trim();const price=parseFloat($('#aPrice',el).value.replace(/[^0-9.]/g,''));
   if(!name){toast(T.addonTrial?'Name the trial, like MGM+.':'Name the add-on, like Starz.');$('#aName',el).focus();return;}if(!(price>0)){toast('Add the price, like 10.99.');$('#aPrice',el).focus();return;}
-  if(T.addonTrial){const ends=$('#aEnds',el)?.value||addDays(today(),7);S.trials.push({id:uid(),name,parent:s.name,price,ends,warn:S.prefs.trialWarn||'48',started:today(),source:'manual'});T.addonForm=false;T.addonTrial=false;save();toast(`Watching the ${name} trial.`);rerender();return;}
-  (s.addons||=[]).push({id:uid(),name,price,cadence:s.cadence||'monthly',first:today(),charges:[],source:'manual'});T.addonForm=false;save();toast(`Plot will count ${name} inside ${s.name}.`);rerender();},
+  if(T.addonTrial){const ends=$('#aEnds',el)?.value||addDays(today(),7);S.trials.push({id:uid(),name,parent:s.name,price,ends,warn:S.prefs.trialWarn||'48',started:today(),source:'manual'});T.addonForm=false;T.addonTrial=false;save();toast(`Plot will remind you before the ${name} trial charges.`);rerender();return;}
+  (s.addons||=[]).push({id:uid(),name,price,cadence:s.cadence||'monthly',first:today(),charges:[],source:'manual'});T.addonForm=false;save();toast(`Added ${name} to ${s.name}.`);rerender();},
  armAddon(id){T.addonArmed=id||null;rerender();},
  buryAddon(id){const s=getSub(T.subId);const a=addonsOf(s||{}).find(x=>x.id===id);if(!a)return;s.addons=s.addons.filter(x=>x!==a);S.graves.unshift(addonGrave(a,s.name));logEvent('buried',a.name);bounce(a.name).buried++;T.addonArmed=null;save();toast(`${a.name} is buried. ${s.name} stays.`);rerender();},
  buryOne(id){startBury([id]);},
@@ -1026,7 +1020,7 @@ const ACT={
  checkReminder(id){const t=getTrial(id);const s=t||getSub(id);if(!s)return;delete s.remindAt;save();T.target={kind:t?'trial':'sub',id};T.queue=[];go('didwork');},
  nextBury(){const id=T.queue.shift();T.target={kind:'sub',id};T.pendingReturn=false;go('sheet');},
  openTrial(id){T.trialId=id;go('trial','zoom');},
- openInbox(){T.inboxFresh=newDeals().map(t=>t.id);S.seenDeals=[...new Set([...(S.seenDeals||[]),...bestTips().map(t=>t.id)])];save();go('inbox');},
+ openInbox(){S.seenDeals=[...new Set([...(S.seenDeals||[]),...bestTips().map(t=>t.id)])];save();go('inbox');},
  toggleGhost(id){const t=getTrial(id);if(!t)return;t.ghost=!t.ghost;T.justGhost=t.ghost?id:null;save();rerender();},
  // Leaving the onboarding list: trials you didn't ghost are kept, so they become paying (inside their parent if they're an add-on).
  finishTrials(){for(const t of S.trials.filter(x=>!x.ghost)){S.trials=S.trials.filter(x=>x!==t);const par=t.parent&&S.subs.find(x=>x.name===t.parent);
@@ -1040,7 +1034,11 @@ const ACT={
  openTomb(id){T.tombId=id;go('tomb');},
  graveFilter(k){T.graveFilter=k;rerender();},
  logFilter(n){T.logFilter=n;rerender();},
- resurrect(id){const g=S.graves.find(x=>x.id===id);if(!g)return;S.graves=S.graves.filter(x=>x!==g);const b=bounce(g.name);b.res++;b.spent=g.price;
+ resurrect(id){const g=S.graves.find(x=>x.id===id);if(!g)return;T.reviveId=id;T.pendingReturn=false;go('rehandoff');},
+ leftForResub(){T.pendingReturn=true;setTimeout(()=>{if(cur.id==='rehandoff')rerender();},400);},
+ resubNotYet(){T.pendingReturn=false;toast('Still resting. Resurrect it any time.');T.tombId=T.reviveId;go('tomb','back');},
+ resubNever(){T.pendingReturn=false;toast('Left in peace.');ACT.tab('graveyard');},
+ confirmResurrect(){const g=S.graves.find(x=>x.id===T.reviveId);T.pendingReturn=false;if(!g){go('graveyard');return;}S.graves=S.graves.filter(x=>x!==g);const b=bounce(g.name);b.res++;b.spent=g.price;
   logEvent('res',g.name);const parent=g.via&&S.subs.find(x=>x.name===g.via);if(parent){(parent.addons||=[]).push({id:uid(),name:g.name,price:g.price,cadence:g.cadence||'monthly',first:today(),last:today(),next:addDays(today(),30),charges:[],source:'resurrected'});save();T.revived=g;T.flash=parent.id;go('back','zoom');return;}const kids=graveKids(g);S.graves=S.graves.filter(x=>x.with!==g.id);const s={id:uid(),name:g.name,price:g.price,cadence:g.cadence||'monthly',next:addDays(today(),g.cadence==='yearly'?365:30),last:today(),first:today(),charges:[],addons:kids.filter(k=>!k.trial).map(k=>({id:uid(),name:k.name,price:k.price,cadence:k.cadence||'monthly',first:today(),last:today(),next:addDays(today(),30),charges:[],source:'resurrected'})),source:'resurrected',rating:null,back:true};S.subs.push(s);save();T.revived=g;T.flash=s.id;go('back','zoom');}
 };
 
@@ -1064,7 +1062,7 @@ function go(id,anim='push'){if(!SCREENS[id])id='home';const sc=SCREENS[id];if(cu
 function rerender(){if(!cur.id)return;const sc=SCREENS[cur.id];const scroll=cur.el.querySelector('.content')?.scrollTop||0;if(cur.cleanup)cur.cleanup();const el=build(cur.id);cur.el.replaceWith(el);el.querySelectorAll('.stagger').forEach(s=>s.classList.remove('stagger'));const c=el.querySelector('.content');if(c)c.scrollTop=scroll;settlePill(el,false);cur={id:cur.id,el,cleanup:sc.mount?sc.mount(el)||null:null};}
 phone.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||!phone.contains(t)||t.disabled)return;const f=ACT[t.dataset.act];if(!f)return;if(t.tagName!=='A')e.preventDefault();f(t.dataset.arg,t);});
 // Coming back from a cancel page: ask whether it worked.
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&T.pendingReturn&&cur.id==='handoff'){setTimeout(()=>go('didwork','fade'),350);}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&T.pendingReturn){if(cur.id==='handoff')setTimeout(()=>go('didwork','fade'),350);else if(cur.id==='rehandoff')setTimeout(()=>go('didres','fade'),350);}});
 
 /* =========================================================================
    Phone frame on laptops, full screen on phones
