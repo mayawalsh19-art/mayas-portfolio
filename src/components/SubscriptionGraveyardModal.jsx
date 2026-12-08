@@ -76,14 +76,14 @@ const PROCESS = [
   ['Research', 'I compared six subscription and money apps, plus Duolingo for its mascot and small monthly habit.'],
   ['System flow', 'I mapped every path through the app before drawing a screen.'],
   ['Wireframes', 'Ten grayscale screens to test the flow before adding color.'],
-  ['Figma and a working app', 'Final screens built from shared components, then turned into a real app you can add to your phone. It uses a pretend bank.'],
+  ['Figma, then Claude', 'I designed every screen in Figma from shared components, then built it with Claude Code into a real web app you can add to your phone. It uses a pretend bank.'],
 ]
 
 // What changed after the first build, in order
 const ROUNDS = [
   ['Round 2', '/graveyard/screen-ghost-the-trials.png', 'I used it every day', 'That showed what was missing: ghosts for free trials, search, add-ons, cheaper plans and burial animations.'],
   ['Round 3', '/graveyard/screen-dashboard.png', 'I calmed it down', 'Feedback said Home was too busy. Every color got one job, deals moved behind a bell and the copy got shorter.'],
-  ['Round 4', '/graveyard/screen-settings.png', 'I made it easier on the eyes', 'One thin outline everywhere, colors that pass WCAG AA, a shorter Settings page and plainer words.'],
+  ['Round 4', '/graveyard/screen-settings.png', 'I made it easier on the eyes', 'One thin outline everywhere, colors that pass WCAG AA, a shorter Settings page, the nav bar on every screen and plainer words. Comebacks now ask if they worked and go to the top of your list.'],
 ]
 
 // User test 01 (Nov 18, 2026). Full board is in Figma.
@@ -112,7 +112,7 @@ const APP_URL = '/graveyard-app/'
 const DETAILS = [
   ['Type', 'Mobile app'],
   ['Year', '2026'],
-  ['Tools', 'Figma, HTML, CSS, JavaScript, Plaid (test mode)'],
+  ['Tools', 'Figma, Claude Code, HTML, CSS, JavaScript, Plaid (test mode)'],
   ['Screens', '40'],
 ]
 
@@ -467,6 +467,16 @@ export default function SubscriptionGraveyardModal({ onClose }) {
           <div>
             <p className="text-[12px] font-bold uppercase tracking-[0.08em]" style={{ fontFamily: MONO, color: C.candle }}>The app</p>
             <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-base mt-1 inline-block underline underline-offset-4 hover:opacity-75" style={{ fontFamily: BODY, color: C.bone }}>Try it ↗</a>
+          </div>
+        </div>
+        <div className="cs-container pb-12">
+          <div className="rounded-[24px] p-6 md:p-7 flex flex-col sm:flex-row items-center gap-6" style={{ background: C.plum, border: `2px solid ${C.plum}` }}>
+            <img src="/graveyard/qr-try-the-app.png" alt="QR code that opens the Subscription Graveyard app" className="w-[132px] h-[132px] rounded-[14px] shrink-0" style={{ border: `6px solid ${C.paper}` }} />
+            <div className="text-center sm:text-left">
+              <p className="text-[13px] font-bold uppercase tracking-[0.08em]" style={{ fontFamily: MONO, color: C.candle }}>Try it on your phone</p>
+              <p className="text-[24px] md:text-[28px] leading-tight mt-1" style={{ fontFamily: DISPLAY, color: C.bone }}>Scan, then add it to your home screen.</p>
+              <p className="text-sm mt-2" style={{ fontFamily: BODY, color: BONE_TXT }}>It runs in the browser with a pretend bank. No sign-up and no real money.</p>
+            </div>
           </div>
         </div>
         <div className="text-center pb-14">
