@@ -67,7 +67,7 @@ const GAP = [
 const STEPS = [
   ['/graveyard/screen-ghost-the-trials.png', 'Find them', 'Link a bank and Plot finds everything you pay for every month. Ghost the free trials you don’t want to keep. Add-ons and their trials sit inside the subscription they belong to.'],
   ['/graveyard/screen-check-in-swipe.png', 'Check in once a month', 'On the 1st, swipe through each subscription and say how much you used it. It takes about two minutes.'],
-  ['/graveyard/screen-verdict.png', 'Get the verdict', 'Plot sorts everything into worth it, on thin ice and shall we, and adds up what burying the last group would save.'],
+  ['/graveyard/screen-verdict.png', 'Get the verdict', 'Plot sorts everything into worth it, on thin ice and barely used, and adds up what burying the barely used ones would save.'],
   ['/graveyard/screen-shall-we-sheet.png', 'Bury the ones you don’t use', 'Plot opens the service’s own cancel page, then asks if it worked before it digs a grave.'],
   ['/graveyard/screen-notifications.png', 'Pay less for the rest', 'For what you keep, Plot finds cheaper ways to pay: student and teacher discounts, things you pay for twice, yearly plans, plans with ads and bundles. Tap Switch and it walks you through it. Deals wait behind the bell in Notifications.'],
   ['/graveyard/screen-graveyard.png', 'Watch the savings', 'Every cancelled subscription gets a tombstone and counts toward what you’ve saved. The log sits in a tab right next to the tombstones.'],
@@ -92,10 +92,19 @@ const SIMPLER = ['Onboarding went from nine screens to five', 'The dashboard sho
 // Round three: feedback on Dec 1, 2026 that the home screen was overwhelming, and a cleanup of the whole app
 const ROUND_THREE = [
   ['/graveyard/screen-dashboard.png', 'A calmer dashboard', 'Feedback said the monthly check-in used the brand colors well but the home screen was overwhelming. Now every color means one thing: orange is act now, yellow is here and there, green is worth it or money saved. One slim alert bar, the check-in folded into the total card, and Plot on a little graveyard hill.'],
-  ['/graveyard/screen-notifications.png', 'Deals behind the bell', 'Cheaper plans moved off the dashboard and into Notifications. The bell shows how many there are, new ones get a tag, and Plot can send a phone alert when it finds one.'],
+  ['/graveyard/screen-notifications.png', 'Deals behind the bell', 'Cheaper plans moved off the dashboard and into Notifications. The bell shows how many there are, and Plot can send a phone alert when it finds one.'],
   ['/graveyard/screen-the-log.png', 'The Graveyard and the log, together', 'The log became a tab inside the Graveyard, and Settings took its spot in the nav bar. One savings strip and one sort button replaced three rows of controls.'],
   ['/graveyard/screen-ghost-the-trials.png', 'Ghost means goodbye', 'Ghosting a trial now means you’re dropping it before it charges. Trials you keep become paying, and add-ons and their trials sit inside the subscription they belong to.'],
 ]
+// Round four: Dec 8, 2026, a pass on how the app looks and reads
+const ROUND_FOUR = [
+  ['/graveyard/screen-notifications.png', 'Deals you can scan', 'The colored deal boxes were loud, and orange on pink was hard to read. Now every deal is a white card, and only the yearly price tag carries the color: green for a discount, pink for paying twice, yellow for paying yearly.'],
+  ['/graveyard/screen-settings.png', 'Settings, cut down', 'Settings had thick boxes and too many rows. It now has five short sections. Icons are plain, and color only shows up where it means something: green for money, orange for things you can’t undo.'],
+  ['/graveyard/screen-verdict.png', 'One list for the verdict', 'Three colored boxes became one list with a colored dot for each group, and a single Bury button at the bottom.'],
+  ['/graveyard/screen-did-it-work-comeback.png', 'Comebacks ask too', 'Bringing a subscription back now works like canceling. Plot sends you to sign back up, then asks if it worked before it goes back on your list.'],
+  ['/graveyard/screen-what-should-plot-call-you.png', 'Your name, up front', 'Plot asks what to call you during setup instead of hiding it in Settings. The monthly reminder screen left onboarding and became a toggle in Settings.'],
+]
+const EASIER_4 = ['One thin outline on every box, button and field', 'Every color pair passes WCAG AA contrast', 'Plain wording, no jargon', 'Every Settings page has a back button']
 const SIMPLER_3 = ['Around 50 lines of copy cut down', 'Add-ons and trials are added from each subscription', 'Nav bar: Home, Graveyard, Settings', 'Every change carried back into Figma']
 
 // User test 01: a first-time walk-through of the live app (Nov 18, 2026). Full board is in Figma, page "user tetsing".
@@ -212,6 +221,7 @@ const PROCESS = [
   ['A working app', 'I turned the design into an app you can add to a phone’s home screen. It links to a pretend bank, so no real bank data is used, and its cancel buttons open each service’s real account page.'],
   ['Round two', 'Living with the app led to a second pass: ghosts for free trials, add-ons, search, discounts, switching to cheaper plans, burial and comeback animations, and a simpler onboarding. Every change went back into Figma, which now has 38 screens and the new components.'],
   ['Round three', 'Feedback that the home screen was overwhelming led to a color and layout cleanup: colors that each mean one thing, deals moved into Notifications, the log folded into the Graveyard and shorter copy everywhere. Figma was updated to match.'],
+  ['Round four', 'A pass on how the app looks and reads: white deal cards, a shorter Settings page, one list for the verdict, one thin outline everywhere, colors that pass WCAG AA and plainer words. Comebacks now ask if they worked, and your name moved into setup.'],
   ['User testing', 'A first-time walk-through of the live app: five tasks, all finished, and 17 findings sorted into fix first, worth fixing and polish, each logged in Figma with a screenshot.'],
 ]
 
@@ -548,6 +558,39 @@ export default function SubscriptionGraveyardModal({ onClose }) {
               <p className="text-[13px] font-bold uppercase tracking-[0.08em] mb-2" style={{ fontFamily: MONO, color: C.dirt }}>And it got quieter</p>
               <ul className="grid md:grid-cols-2 gap-x-8 gap-y-1.5">
                 {SIMPLER_3.map(x => <li key={x} className="text-sm md:text-base flex gap-2" style={{ fontFamily: BODY, color: C.ink }}><svg viewBox="0 0 24 24" width="16" height="16" className="shrink-0 mt-1" aria-hidden="true"><path d="M6 21V10a6 6 0 0 1 12 0v11z" fill={C.stone} stroke={C.ink} strokeWidth="2" strokeLinejoin="round" /></svg>{x}</li>)}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Round four: easier on the eyes */}
+      <section className="cs-container py-16 md:py-24">
+        <Reveal>
+          <Kicker>Round four</Kicker>
+          <H2>Then I made it easier on the eyes.</H2>
+          <Body className="cs-solo">Before turning it in, I went through every screen asking what was too much. Boxes had different outline weights, some colors failed contrast, and a few screens had more words than they needed. So I evened out the outlines, checked every color pair and rewrote the copy in plain words.</Body>
+        </Reveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mt-10">
+          {ROUND_FOUR.map(([src, t, d], n) => (
+            <Reveal key={t} delay={n * 90}>
+              <div className="gy-card gy-lift h-full rounded-[24px] p-5 md:p-6 grid grid-cols-[38%_1fr] gap-5 items-center" style={{ background: n % 2 ? C.ink : C.paper, border: `2px solid ${C.ink}` }}>
+                <Phone night={!!(n % 2)} src={src} alt={t} className="w-full" />
+                <div>
+                  <h3 className="text-[22px] md:text-[26px] leading-tight mb-2" style={{ fontFamily: DISPLAY, color: n % 2 ? C.bone : C.ink }}>{t}</h3>
+                  <p className="text-sm md:text-base leading-relaxed" style={{ fontFamily: BODY, color: n % 2 ? BONE_TXT : INK_TXT }}>{d}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="mt-5 md:mt-6">
+          <div className="rounded-[24px] p-6 md:p-7 flex flex-col md:flex-row md:items-center gap-5" style={{ background: C.moss, border: `2px solid ${C.ink}` }}>
+            <div className="shrink-0" style={{ width: 84 }}><Plot mood="Content" size={84} /></div>
+            <div>
+              <p className="text-[13px] font-bold uppercase tracking-[0.08em] mb-2" style={{ fontFamily: MONO, color: C.dirt }}>And it got easier to read</p>
+              <ul className="grid md:grid-cols-2 gap-x-8 gap-y-1.5">
+                {EASIER_4.map(x => <li key={x} className="text-sm md:text-base flex gap-2" style={{ fontFamily: BODY, color: C.ink }}><svg viewBox="0 0 24 24" width="16" height="16" className="shrink-0 mt-1" aria-hidden="true"><path d="M6 21V10a6 6 0 0 1 12 0v11z" fill={C.stone} stroke={C.ink} strokeWidth="2" strokeLinejoin="round" /></svg>{x}</li>)}
               </ul>
             </div>
           </div>
