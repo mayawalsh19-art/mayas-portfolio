@@ -601,7 +601,7 @@ div.trow:active{transform:none}
 .calm .bellbtn.glow,.calm .bellbtn.glow svg{animation:none}.calm .bellbtn.glow{box-shadow:0 0 14px 4px rgba(255,209,102,.7)}
 
 /* verdict: one calm list, color only on the dots */
-.vlist{display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--stone);border-radius:20px;overflow:hidden}
+.vlist{display:flex;flex-direction:column;flex-shrink:0;background:var(--paper);border:1.5px solid var(--stone);border-radius:20px;overflow:hidden}
 .vsec{display:flex;flex-direction:column;gap:8px;padding:14px 16px}
 .vsec+.vsec{border-top:1px solid var(--bone)}
 .vhead{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px}
