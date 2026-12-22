@@ -59,6 +59,10 @@
     {
       "source": "/subscription-graveyard",
       "destination": "/index.html"
+    },
+    {
+      "source": "/keepsake",
+      "destination": "/index.html"
     }
   ]
 }

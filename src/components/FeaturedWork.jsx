@@ -10,6 +10,7 @@ import TheCatchModal from './TheCatchModal'
 import WeirdMirrorModal from './WeirdMirrorModal'
 import RefDropModal from './RefDropModal'
 import SubscriptionGraveyardModal from './SubscriptionGraveyardModal'
+import KeepsakeModal from './KeepsakeModal'
 import Plot from './graveyard/Plot'
 
 // Every project has its own shareable link (bymayawalsh.design/<slug>).
@@ -26,11 +27,13 @@ const PROJECTS = {
   'weird-mirror': WeirdMirrorModal,
   'ref-drop': RefDropModal,
   'subscription-graveyard': SubscriptionGraveyardModal,
+  'keepsake': KeepsakeModal,
 }
 const slugFromPath = () => window.location.pathname.split('/')[1] || ''
 
 
-function Card({ title, desc, link = true, bg = 'bg-white', full = false, onClick, children }) {
+function Card({ title, desc, tags, bg = 'bg-white', size = 'lg', onClick, children }) {
+  const lg = size === 'lg'
   return (
     <div
       onClick={onClick}
@@ -41,27 +44,34 @@ function Card({ title, desc, link = true, bg = 'bg-white', full = false, onClick
       'md:shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)]',
       'transition-transform duration-200',
       onClick ? 'cursor-pointer hover:scale-[1.02] hover:shadow-[0_22px_45px_-12px_rgba(51,78,111,0.35)]' : '',
-      full ? 'md:col-span-2' : '',
     ].join(' ')}>
       {/* Preview */}
-      <div className={`${bg} flex items-center justify-center h-48 md:h-64 flex-shrink-0`}>
+      <div className={`${bg} flex items-center justify-center flex-shrink-0 ${lg ? 'h-56 md:h-80' : 'h-44 md:h-52'}`}>
         {children}
       </div>
       {/* Text */}
-      <div className="p-5 md:p-6 flex flex-col gap-2">
-        <h3 className="font-lexend font-bold text-[#334e6f] text-xl md:text-2xl leading-tight">{title}</h3>
-        <p className="font-lexend text-sm md:text-base leading-relaxed text-[rgba(51,78,111,0.7)]">{desc}</p>
-        {link && (
-          <a href="#" className="font-lexend font-medium text-sm md:text-base text-[#334e6f] mt-1 hover:opacity-70 transition-opacity">
-            View Project →
-          </a>
-        )}
-      </div>
+      <CardText title={title} desc={desc} tags={tags} lg={lg} />
     </div>
   )
 }
 
-function TheCatchCard({ onClick }) {
+// Title, one line about the project, small tags, and an arrow that slides over on hover
+function CardText({ title, desc, tags, lg = true }) {
+  return (
+    <div className={`${lg ? 'p-5 md:p-7' : 'p-5'} flex flex-col gap-2 flex-1`}>
+      <div className="flex items-center justify-between gap-3">
+        <h3 className={`font-lexend font-bold text-[#334e6f] leading-tight ${lg ? 'text-xl md:text-[26px]' : 'text-lg md:text-xl'}`}>{title}</h3>
+        <span aria-hidden="true" className="card-arrow font-lexend text-[#334e6f] text-xl">→</span>
+      </div>
+      <p className={`font-lexend leading-relaxed text-[rgba(51,78,111,0.7)] ${lg ? 'text-sm md:text-base' : 'text-sm'}`}>{desc}</p>
+      {tags && (
+        <p className="font-lexend text-xs font-medium tracking-wide text-[rgba(51,78,111,0.55)] mt-auto pt-2">{tags}</p>
+      )}
+    </div>
+  )
+}
+
+function TheCatchCard({ onClick, size = 'lg', tags }) {
   const [hov, setHov] = useState(false)
   const [visible, setVisible] = useState(false)
   const ref = useRef(null)
@@ -87,7 +97,7 @@ function TheCatchCard({ onClick }) {
       onClick={onClick}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
-      className="rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+      className="group rounded-2xl overflow-hidden cursor-pointer flex flex-col"
       style={{
         background: '#fff',
         boxShadow: hov
@@ -98,7 +108,7 @@ function TheCatchCard({ onClick }) {
       }}
     >
       {/* ── Preview area ── */}
-      <div style={{ position: 'relative', height: '16rem', overflow: 'hidden', background: INK }}>
+      <div className={size === 'lg' ? 'h-56 md:h-80' : 'h-44 md:h-52'} style={{ position: 'relative', overflow: 'hidden', background: INK }}>
 
         {/* Dot-grid texture */}
         <div style={{
@@ -186,10 +196,8 @@ function TheCatchCard({ onClick }) {
       </div>
 
       {/* ── Label area — matches standard Card style ── */}
-      <div className="bg-white p-5 md:p-6 flex flex-col gap-2">
-        <h3 className="font-lexend font-bold text-[#334e6f] text-xl md:text-2xl leading-tight">The Catch</h3>
-        <p className="font-lexend text-sm md:text-base leading-relaxed text-[rgba(51,78,111,0.7)]">A game design project with a bold, high-contrast visual identity.</p>
-      </div>
+      <CardText title="The Catch" lg={size === 'lg'} tags={tags}
+        desc="A dating card game you play with a printed deck, plus a phone scorekeeper, in a bold, high-contrast identity." />
     </div>
   )
 }
@@ -216,8 +224,22 @@ export default function FeaturedWork() {
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        {/* Keepsake: the handmade logo over the live friends book */}
+        <Card size="lg" tags="Group project · Multiplayer · UX/UI · Branding" title="Keepsake" bg="bg-[#FBE9E7]"
+          onClick={open('keepsake')}
+          desc="A scrapbook your friend group makes together, live. Your bucket list is page 1, and every plan you actually do becomes a page.">
+          <div className="self-stretch w-full relative overflow-hidden">
+            <img src="/keepsake/logo.svg" alt="Keepsake" className="absolute left-1/2 -translate-x-1/2 top-[9%] h-auto z-[1]" style={{ width: 'min(46%, 260px)' }} />
+            <div className="card-art absolute left-[9%] right-[9%] top-[42%] rounded-t-xl overflow-hidden shadow-[0_18px_40px_rgba(81,12,13,0.22)] bg-[#EAD9D6] pt-[2.4%]" style={{ rotate: '-1.5deg' }}>
+              <img src="/keepsake/friends-book-six-live.webp" alt="A Keepsake spread with photos and stickers" className="w-full block" />
+            </div>
+            <img src="/keepsake/stickers/heart.svg" alt="" aria-hidden="true" className="plot-wiggle absolute right-[7%] top-[12%] w-[9%] max-w-[54px] z-[2]" />
+            <img src="/keepsake/stickers/we-did-it.svg" alt="" aria-hidden="true" className="plot-wiggle absolute left-[5%] top-[18%] w-[15%] max-w-[90px] z-[2]" style={{ '--d': '120ms' }} />
+          </div>
+        </Card>
+
         {/* Subscription Graveyard */}
-        <Card title="Subscription Graveyard" bg="bg-[#F6F1E7]" link={false}
+        <Card size="lg" tags="UX/UI · Mascot · Working app" title="Subscription Graveyard" bg="bg-[#F6F1E7]"
           onClick={open('subscription-graveyard')}
           desc="An app that finds your subscriptions, checks in once a month, and helps you cancel the ones you don’t use.">
           {/* Plot in all four moods, side by side on the plain card */}
@@ -228,34 +250,49 @@ export default function FeaturedWork() {
           </div>
         </Card>
 
-        {/* Fan Formation — full width on desktop */}
-        <Card title="Fan Formation" bg="bg-white" link={false}
+        {/* Ref Drop */}
+        <Card size="lg" tags="Chrome extension · UX/UI" title="Ref Drop" bg="bg-[#EEF1F3]"
+          onClick={open('ref-drop')}
+          desc="A Chrome extension that saves any image with its source, then turns your collection into a moodboard and a credits list.">
+          <img src="/refdrop/lockup.svg" alt="Ref Drop" className="card-art h-auto" style={{ width: 'min(62%, 340px)' }} />
+        </Card>
+
+        {/* Fan Formation */}
+        <Card size="lg" tags="Wearables · Service design" title="Fan Formation" bg="bg-white"
           onClick={open('fan-formation')}
           desc="Fan Formation is a wearable system that synchronizes crowd energy into a coordinated and inclusive stadium experience.">
           <div className="self-stretch w-full overflow-hidden">
             <img src="/fanformation/card-two-phones.webp" alt="Fan Formation: two phone mockups showing Accessibility Settings and Live Flow" className="card-art w-full h-full object-cover object-top" />
           </div>
         </Card>
+      </div>
 
+      <h2 data-reveal className="font-lexend font-black text-[#334e6f] text-[24px] md:text-[32px] leading-none mt-16 md:mt-24 mb-6 md:mb-8">
+        More Work
+      </h2>
+      <div className="more-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* The Catch */}
-        <TheCatchCard onClick={open('the-catch')} />
+        <TheCatchCard onClick={open('the-catch')} size="sm" tags="Game design · Print + phone" />
 
-        {/* Ref Drop */}
-        <Card title="Ref Drop" bg="bg-[#EEF1F3]" link={false}
-          onClick={open('ref-drop')}
-          desc="A Chrome extension that saves any image with its source, then turns your collection into a moodboard and a credits list.">
-          <img src="/refdrop/lockup.svg" alt="Ref Drop" className="card-art h-auto" style={{ width: 'min(62%, 340px)' }} />
+        {/* Weird Mirror */}
+        <Card size="sm" tags="Installation · TouchDesigner" title="Weird Mirror" bg="bg-black"
+          onClick={open('weird-mirror')}
+          desc="An interactive installation: a mirror made of sequins that turns you into the Jayhawk when you swipe your hand across it.">
+          {/* Allen Fieldhouse fills the card; the whole Jayhawk always fits on top */}
+          <div className="self-stretch w-full relative overflow-hidden">
+            <img src="/weirdmirror/card-fieldhouse.png" alt="" aria-hidden="true" className="card-art absolute inset-0 w-full h-full object-cover" style={{ imageRendering: 'pixelated' }} />
+            <img src="/weirdmirror/card-jayhawk.png" alt="Weird Mirror: a pixelated Jayhawk in Allen Fieldhouse" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-auto" style={{ height: '88%', imageRendering: 'pixelated' }} />
+          </div>
         </Card>
-
         {/* Credify */}
-        <Card title="Credify" bg="bg-[#ff6900]" link={false}
+        <Card size="sm" tags="Fintech · Mobile app" title="Credify" bg="bg-[#ff6900]"
           onClick={open('credify')}
           desc="A credit app that helps young professionals build credit and reach their personal financial goals.">
           <img src="/credify/wordmark.svg" alt="Credify" className="card-art h-auto" style={{ width: 'min(62%, 340px)' }} />
         </Card>
 
         {/* Cora */}
-        <Card title="Cora" bg="bg-[#fff6e8]" link={false}
+        <Card size="sm" tags="Health · Mobile app" title="Cora" bg="bg-[#fff6e8]"
           onClick={open('cora')}
           desc="A health app, revolving around a happy heart that helps new and pregnant moms connect with one another.">
           {/* Four Cora screens as phones in a gentle fan, rising out of the bottom of the card */}
@@ -275,7 +312,7 @@ export default function FeaturedWork() {
         </Card>
 
         {/* Dutch Bros */}
-        <Card title="Dutch Bros App Redesign" bg="bg-[#e6eff8]" link={false}
+        <Card size="sm" tags="Heuristic evaluation · Redesign" title="Dutch Bros App Redesign" bg="bg-[#e6eff8]"
           onClick={open('dutch-bros')}
           desc="Redesigned app to make it more user-friendly for loyal customers.">
           {/* All four app screens as phones in a gentle fan, rising out of the bottom of the card */}
@@ -294,25 +331,8 @@ export default function FeaturedWork() {
           </div>
         </Card>
 
-        {/* Self Portrait */}
-        <Card title="Self Portrait" bg="bg-[#fad1e3]" link={false}
-          onClick={open('self-portrait')}
-          desc="A self portrait icon showing vectorized skills and personality.">
-          <div className="self-stretch w-full overflow-hidden">
-            <img src="/selfportrait/icon_single.png" alt="Self Portrait" className="card-art w-full h-full object-cover" />
-          </div>
-        </Card>
-
-        {/* Wild Fire */}
-        <Card title="Wild Fire" bg="bg-white" link={false}
-          onClick={open('wild-fire')}
-          desc="Wild Fire explores editorial and publication design through the translation of a long-form NYT Magazine article.">
-          {/* The WILD FIRE headline, lifted from the opening spread */}
-          <img src="/wildfire/wordmark.png" alt="Wild Fire" className="card-art h-auto select-none" draggable={false} style={{ width: 'min(52%, 300px)' }} />
-        </Card>
-
         {/* Hellgrim */}
-        <Card title="Hellgrim" bg="bg-black" link={false}
+        <Card size="sm" tags="Type design" title="Hellgrim" bg="bg-black"
           onClick={open('hellgrim')}
           desc="Hellgrim explores modular typography through the design of a rule-based typeface.">
           {/* The hellgrim wordmark over the fire from the case study */}
@@ -322,17 +342,22 @@ export default function FeaturedWork() {
           </div>
         </Card>
 
-        {/* Weird Mirror */}
-        <Card title="Weird Mirror" bg="bg-black" link={false}
-          onClick={open('weird-mirror')}
-          desc="An interactive installation: a mirror made of sequins that turns you into the Jayhawk when you swipe your hand across it.">
-          {/* Allen Fieldhouse fills the card; the whole Jayhawk always fits on top */}
-          <div className="self-stretch w-full relative overflow-hidden">
-            <img src="/weirdmirror/card-fieldhouse.png" alt="" aria-hidden="true" className="card-art absolute inset-0 w-full h-full object-cover" style={{ imageRendering: 'pixelated' }} />
-            <img src="/weirdmirror/card-jayhawk.png" alt="Weird Mirror: a pixelated Jayhawk in Allen Fieldhouse" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-auto" style={{ height: '88%', imageRendering: 'pixelated' }} />
-          </div>
+        {/* Wild Fire */}
+        <Card size="sm" tags="Editorial design" title="Wild Fire" bg="bg-white"
+          onClick={open('wild-fire')}
+          desc="Wild Fire explores editorial and publication design through the translation of a long-form NYT Magazine article.">
+          {/* The WILD FIRE headline, lifted from the opening spread */}
+          <img src="/wildfire/wordmark.png" alt="Wild Fire" className="card-art h-auto select-none" draggable={false} style={{ width: 'min(52%, 300px)' }} />
         </Card>
 
+        {/* Self Portrait */}
+        <Card size="sm" tags="Illustration" title="Self Portrait" bg="bg-[#fad1e3]"
+          onClick={open('self-portrait')}
+          desc="A self portrait icon showing vectorized skills and personality.">
+          <div className="self-stretch w-full overflow-hidden">
+            <img src="/selfportrait/icon_single.png" alt="Self Portrait" className="card-art w-full h-full object-cover" />
+          </div>
+        </Card>
       </div>
     </section>
     </>

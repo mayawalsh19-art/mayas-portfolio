@@ -1,6 +1,6 @@
 export default function Hero() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#f2e9da]">
+    <section id="home" className="relative w-full overflow-hidden bg-[#f2e9da]">
       <img
         src="/hero_bg.png"
         alt="Maya Walsh"
