@@ -297,3 +297,10 @@ html.reveal-ready [data-reveal].is-in { opacity: 1; translate: 0 0; }
 .next-arrow { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .next-project:hover .next-arrow { transform: translateX(10px); }
 @media (prefers-reduced-motion: reduce) { .next-arrow { transition: none; } }
+
+/* Branding strip: swatches lift, logo spins a little */
+.brand-swatch > span:first-child { transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .25s ease; }
+.brand-swatch:hover > span:first-child { transform: translateY(-4px) rotate(-3deg); box-shadow: 0 10px 20px -8px rgba(51,78,111,.45); }
+.brand-logo { transition: transform .5s cubic-bezier(.3,1.4,.5,1); }
+.brand-logo:hover { transform: rotate(-12deg) scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .brand-swatch > span:first-child, .brand-logo { transition: none; } }
