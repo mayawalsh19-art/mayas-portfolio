@@ -237,6 +237,12 @@ export default function FeaturedWork() {
   const close = useCallback(() => { window.history.pushState(null, '', '/'); setSlug('') }, [])
   const Project = PROJECTS[slug]
   const [tab, setTab] = useState('all')
+
+  // Each project page gets its own browser tab title
+  useEffect(() => {
+    const entry = ORDER.find(([k]) => k === slug)
+    document.title = entry ? `${entry[1]} · Maya Walsh` : 'Maya Walsh · UI/UX Designer'
+  }, [slug])
   const at = ORDER.findIndex(([k]) => k === slug)
   const [nextSlug, nextTitle, nextDesc] = ORDER[(at + 1) % ORDER.length]
 

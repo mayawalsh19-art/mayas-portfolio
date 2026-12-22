@@ -16,7 +16,7 @@ export default function Navbar() {
       </div>
       {/* Mobile links */}
       <div className="flex md:hidden gap-6">
-        {['Home', 'About', 'Work', 'Contact'].map(l => (
+        {['Home', 'Work', 'About', 'Contact'].map(l => (
           <a key={l} href={`#${l.toLowerCase()}`} className="font-lexend font-medium text-[#334e6f] text-xs tracking-[-0.02em]">{l}</a>
         ))}
       </div>

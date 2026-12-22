@@ -14,8 +14,8 @@ export default function App() {
     <>
       <Navbar />
       <Hero />
-      <AboutMe />
       <FeaturedWork />
+      <AboutMe />
       <BrandingSystem />
       <Contact />
       <Footer />
