@@ -237,7 +237,7 @@ function StepCarousel() {
   )
 }
 
-export default function TheCatchCaseStudy({ onClose, onPlay }) {
+export default function TheCatchCaseStudy({ onClose, onPlay, next }) {
 
   useEffect(() => {
     document.body.style.overflow = 'hidden'
@@ -538,6 +538,7 @@ export default function TheCatchCaseStudy({ onClose, onPlay }) {
         <button onClick={onClose} style={{ fontFamily: WS, fontWeight: 500, fontSize: 14, color: muted, background: 'transparent', border: 'none', cursor: 'pointer', padding: 0 }}>← Back to portfolio</button>
         <span style={{ fontFamily: WS, fontSize: 13, color: '#555' }}>The Catch · Maya Walsh · 2026</span>
       </footer>
+      {next}
     </div>
   )
 }

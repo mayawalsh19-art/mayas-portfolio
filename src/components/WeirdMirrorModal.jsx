@@ -58,7 +58,7 @@ const PROCESS = [
   ['A place for the Jayhawk', 'The Jayhawk (from my KU Prints poster) moved into Allen Fieldhouse, learned to dance to the fight song and started fitting itself to whoever is in front of it.'],
 ]
 
-export default function WeirdMirrorModal({ onClose }) {
+export default function WeirdMirrorModal({ onClose, next }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -198,6 +198,7 @@ export default function WeirdMirrorModal({ onClose }) {
       <div className="text-center pb-16">
         <button onClick={onClose} className="font-lexend text-sm text-[#334e6f] hover:opacity-60 transition-opacity">← Back to Work</button>
       </div>
+      {next}
     </div>
   )
 }

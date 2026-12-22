@@ -11,6 +11,7 @@ import WeirdMirrorModal from './WeirdMirrorModal'
 import RefDropModal from './RefDropModal'
 import SubscriptionGraveyardModal from './SubscriptionGraveyardModal'
 import KeepsakeModal from './KeepsakeModal'
+import NextProject from './NextProject'
 import Plot from './graveyard/Plot'
 
 // Every project has its own shareable link (bymayawalsh.design/<slug>).
@@ -29,6 +30,21 @@ const PROJECTS = {
   'subscription-graveyard': SubscriptionGraveyardModal,
   'keepsake': KeepsakeModal,
 }
+// Same order as the home page; "Next project" at the end of each case study follows it and wraps around
+const ORDER = [
+  ['keepsake', 'Keepsake', 'A scrapbook your friend group makes together, live.'],
+  ['subscription-graveyard', 'Subscription Graveyard', 'An app that finds your subscriptions and helps you cancel the ones you don’t use.'],
+  ['ref-drop', 'Ref Drop', 'A Chrome extension that saves any image with its source.'],
+  ['fan-formation', 'Fan Formation', 'A wearable system that syncs crowd energy across a stadium.'],
+  ['the-catch', 'The Catch', 'A dating card game with a phone scorekeeper.'],
+  ['weird-mirror', 'Weird Mirror', 'A mirror made of sequins that turns you into the Jayhawk.'],
+  ['credify', 'Credify', 'A credit app for young professionals.'],
+  ['cora', 'Cora', 'A health app that helps new and pregnant moms connect.'],
+  ['dutch-bros', 'Dutch Bros App Redesign', 'A heuristic evaluation and redesign of the Dutch Bros app.'],
+  ['hellgrim', 'Hellgrim', 'A modular, rule-based typeface.'],
+  ['wild-fire', 'Wild Fire', 'Editorial design for a long-form NYT Magazine article.'],
+  ['self-portrait', 'Self Portrait', 'A vector self portrait icon.'],
+]
 const slugFromPath = () => window.location.pathname.split('/')[1] || ''
 
 
@@ -214,10 +230,13 @@ export default function FeaturedWork() {
   const open = next => () => { window.history.pushState(null, '', `/${next}`); setSlug(next) }
   const close = useCallback(() => { window.history.pushState(null, '', '/'); setSlug('') }, [])
   const Project = PROJECTS[slug]
+  const at = ORDER.findIndex(([k]) => k === slug)
+  const [nextSlug, nextTitle, nextDesc] = ORDER[(at + 1) % ORDER.length]
 
   return (
     <>
-    {Project && <Project onClose={close} />}
+    {Project && <Project key={slug} onClose={close}
+      next={<NextProject title={nextTitle} desc={nextDesc} onOpen={open(nextSlug)} onClose={close} />} />}
     <section id="work" className="bg-[#f2e9da] w-full py-12 md:py-24 px-6 md:px-[74.5px]">
       <h2 data-reveal className="font-lexend font-black text-[#334e6f] text-[30px] md:text-[48px] leading-none mb-8 md:mb-12">
         Featured Work

@@ -64,7 +64,7 @@ const STATS = [
   { value: '100%', label: 'Test Users Preferred\nthe Redesign' },
 ]
 
-export default function DutchBrosModal({ onClose }) {
+export default function DutchBrosModal({ onClose, next }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -119,7 +119,7 @@ export default function DutchBrosModal({ onClose }) {
             {PROBLEMS.map((p, i) => (
               <div key={i} className="rounded-2xl p-5 flex flex-col gap-2" style={{ backgroundColor: CARD_BG }}>
                 <h3 className="font-lexend font-bold text-xs uppercase tracking-wide" style={{ color: PRIMARY }}>{p.title}</h3>
-                <p className="font-lexend text-xs leading-relaxed" style={{ color: 'rgba(0,98,156,0.72)' }}>{p.text}</p>
+                <p className="font-lexend text-sm leading-relaxed" style={{ color: 'rgba(0,98,156,0.72)' }}>{p.text}</p>
               </div>
             ))}
           </div>
@@ -163,7 +163,7 @@ export default function DutchBrosModal({ onClose }) {
                     style={{ objectFit: 'cover', objectPosition: 'top', borderRadius: '20px' }}
                   />
                 </div>
-                <span className="font-lexend text-xs font-medium text-[rgba(51,78,111,0.65)]">{s.label}</span>
+                <span className="font-lexend text-sm font-medium text-[rgba(51,78,111,0.65)]">{s.label}</span>
               </div>
             ))}
           </div>
@@ -189,11 +189,11 @@ export default function DutchBrosModal({ onClose }) {
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="flex-1 rounded-xl p-4 bg-white/70 flex gap-3">
                     <span className="shrink-0 font-bold text-sm" style={{ color: '#c0392b' }}>✗</span>
-                    <p className="font-lexend text-xs leading-relaxed" style={{ color: 'rgba(0,98,156,0.75)' }}>{h.bad}</p>
+                    <p className="font-lexend text-sm leading-relaxed" style={{ color: 'rgba(0,98,156,0.75)' }}>{h.bad}</p>
                   </div>
                   <div className="flex-1 rounded-xl p-4 bg-white/70 flex gap-3">
                     <span className="shrink-0 font-bold text-sm" style={{ color: '#27ae60' }}>✓</span>
-                    <p className="font-lexend text-xs leading-relaxed" style={{ color: 'rgba(0,98,156,0.75)' }}>{h.good}</p>
+                    <p className="font-lexend text-sm leading-relaxed" style={{ color: 'rgba(0,98,156,0.75)' }}>{h.good}</p>
                   </div>
                 </div>
               </div>
@@ -290,7 +290,7 @@ export default function DutchBrosModal({ onClose }) {
                 >
                   {s.value}
                 </span>
-                <span className="font-lexend text-white/60 text-xs leading-relaxed whitespace-pre-line">{s.label}</span>
+                <span className="font-lexend text-white/60 text-sm leading-relaxed whitespace-pre-line">{s.label}</span>
               </div>
             ))}
           </div>
@@ -332,6 +332,7 @@ export default function DutchBrosModal({ onClose }) {
         </button>
       </div>
 
+      {next}
     </div>
   )
 }

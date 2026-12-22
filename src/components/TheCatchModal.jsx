@@ -9,7 +9,7 @@ const CATCH_PLAY_PATH = '/the-catch/play'
 const currentPath = () => window.location.pathname.replace(/\/+$/, '')
 const viewFromPath = () => (currentPath() === CATCH_PLAY_PATH ? 'game' : 'case_study')
 
-export default function TheCatchModal({ onClose }) {
+export default function TheCatchModal({ onClose, next }) {
   const [view, setView] = useState(viewFromPath) // 'case_study' | 'game'
   const inGame = view === 'game'
 
@@ -68,6 +68,7 @@ export default function TheCatchModal({ onClose }) {
     <TheCatchCaseStudy
       onClose={onClose}
       onPlay={() => goTo('game')}
+      next={next}
     />
   )
 }

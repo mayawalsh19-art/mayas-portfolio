@@ -4,7 +4,7 @@ const GREEN = '#6DC96A'
 
 const imgPortrait = "/selfportrait/portrait.webp"
 
-export default function SelfPortraitModal({ onClose }) {
+export default function SelfPortraitModal({ onClose, next }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -44,7 +44,7 @@ export default function SelfPortraitModal({ onClose }) {
           {['Illustration', 'Graphic Design', 'Digital Art'].map(tag => (
             <span
               key={tag}
-              className="font-lexend text-xs px-3 py-1 rounded-full border"
+              className="font-lexend text-sm px-3 py-1 rounded-full border"
               style={{ borderColor: GREEN, color: GREEN }}
             >
               {tag}
@@ -107,6 +107,7 @@ export default function SelfPortraitModal({ onClose }) {
         </button>
       </div>
 
+      {next}
     </div>
   )
 }

@@ -88,7 +88,7 @@ const STEPS = [
 
 const LIVE_CHIPS = ['who’s here now', 'who’s on which page', 'see what someone is touching', 'smooth drag', 'someone is typing', 'pick who’s in this book', 'follow someone']
 
-export default function KeepsakeModal({ onClose }) {
+export default function KeepsakeModal({ onClose, next }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -357,6 +357,7 @@ export default function KeepsakeModal({ onClose }) {
       <div className="text-center py-14" style={{ background: PAPER }}>
         <button onClick={onClose} className="font-lexend text-sm text-[#334e6f] hover:opacity-60 transition-opacity">← Back to Work</button>
       </div>
+      {next}
     </div>
   )
 }

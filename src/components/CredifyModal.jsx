@@ -80,7 +80,7 @@ const JOURNEY_ROWS = [
   },
 ]
 
-export default function CredifyModal({ onClose }) {
+export default function CredifyModal({ onClose, next }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -206,9 +206,9 @@ export default function CredifyModal({ onClose }) {
               <tbody>
                 {JOURNEY_ROWS.map((row, i) => (
                   <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-[#fff8f4]'}>
-                    <td className="font-lexend font-bold text-[#334e6f] text-xs p-4 whitespace-nowrap">{row.label}</td>
+                    <td className="font-lexend font-bold text-[#334e6f] text-sm p-4 whitespace-nowrap">{row.label}</td>
                     {row.cells.map((c, j) => (
-                      <td key={j} className="font-lexend text-xs text-[rgba(51,78,111,0.8)] p-4 leading-relaxed">{c}</td>
+                      <td key={j} className="font-lexend text-sm text-[rgba(51,78,111,0.8)] p-4 leading-relaxed">{c}</td>
                     ))}
                   </tr>
                 ))}
@@ -273,6 +273,7 @@ export default function CredifyModal({ onClose }) {
         </button>
       </div>
 
+      {next}
     </div>
   )
 }

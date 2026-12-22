@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 const NAVY = '#1c2b5a'
 const GOLD = '#f5a000'
 
-export default function FanFormationModal({ onClose }) {
+export default function FanFormationModal({ onClose, next }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -44,7 +44,7 @@ export default function FanFormationModal({ onClose }) {
           {['UX Design', 'Wearable Tech', 'Accessibility'].map(tag => (
             <span
               key={tag}
-              className="font-lexend text-xs font-semibold px-3 py-1 rounded-full"
+              className="font-lexend text-sm font-semibold px-3 py-1 rounded-full"
               style={{ backgroundColor: GOLD, color: NAVY }}
             >
               {tag}
@@ -179,6 +179,7 @@ export default function FanFormationModal({ onClose }) {
         </button>
       </div>
 
+      {next}
     </div>
   )
 }

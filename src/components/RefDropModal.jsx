@@ -662,7 +662,7 @@ function CaseStudy({ onClose, onInstall }) {
   )
 }
 
-export default function RefDropModal({ onClose }) {
+export default function RefDropModal({ onClose, next }) {
   const [view, setView] = useState(viewFromPath) // 'case' | 'install'
 
   const goTo = next => {
@@ -688,7 +688,7 @@ export default function RefDropModal({ onClose }) {
     <div id="refdrop-scroll" className="refdrop-cs fixed inset-0 z-50 overflow-y-auto" style={{ background: SURFACE }}>
       {view === 'install'
         ? <InstallGuide onBack={() => goTo('case')} onClose={onClose} />
-        : <CaseStudy onClose={onClose} onInstall={() => goTo('install')} />}
+        : <><CaseStudy onClose={onClose} onInstall={() => goTo('install')} />{next}</>}
     </div>
   )
 }

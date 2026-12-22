@@ -290,3 +290,10 @@ html.reveal-ready [data-reveal].is-in { opacity: 1; translate: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .card-arrow { transition: none; } }
 .ks-card h3 + .ks-body { margin-top: 10px; }
+
+/* "Next project" band at the end of every case study */
+.next-project { transition: background .3s ease; }
+.next-project:hover { background: #ebdfcc; }
+.next-arrow { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.next-project:hover .next-arrow { transform: translateX(10px); }
+@media (prefers-reduced-motion: reduce) { .next-arrow { transition: none; } }

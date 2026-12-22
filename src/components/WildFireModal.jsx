@@ -10,7 +10,7 @@ const SPREADS = [
   '/wildfire/spread5.webp',
 ]
 
-export default function WildFireModal({ onClose }) {
+export default function WildFireModal({ onClose, next }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -47,7 +47,7 @@ export default function WildFireModal({ onClose }) {
           {['Editorial Design', 'Typography', 'Photography'].map(tag => (
             <span
               key={tag}
-              className="font-lexend text-xs px-3 py-1 rounded-full border border-[rgba(51,78,111,0.3)] text-[rgba(51,78,111,0.7)]"
+              className="font-lexend text-sm px-3 py-1 rounded-full border border-[rgba(51,78,111,0.3)] text-[rgba(51,78,111,0.7)]"
             >
               {tag}
             </span>
@@ -116,6 +116,7 @@ export default function WildFireModal({ onClose }) {
         </button>
       </div>
 
+      {next}
     </div>
   )
 }

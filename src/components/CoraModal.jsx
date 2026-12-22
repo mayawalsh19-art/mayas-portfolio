@@ -104,7 +104,7 @@ const TESTING_QUOTES = [
   '"Finally an app that treats postpartum like it\'s just as important as pregnancy."',
 ]
 
-export default function CoraModal({ onClose }) {
+export default function CoraModal({ onClose, next }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -192,9 +192,9 @@ export default function CoraModal({ onClose }) {
               <tbody>
                 {JOURNEY_ROWS.map((row, i) => (
                   <tr key={i} className={i % 2 === 0 ? 'bg-white' : ''} style={i % 2 !== 0 ? { backgroundColor: '#fff5f3' } : {}}>
-                    <td className="font-lexend font-bold text-xs p-4 whitespace-nowrap" style={{ color: PRIMARY }}>{row.label}</td>
+                    <td className="font-lexend font-bold text-sm p-4 whitespace-nowrap" style={{ color: PRIMARY }}>{row.label}</td>
                     {row.cells.map((c, j) => (
-                      <td key={j} className="font-lexend text-xs p-4 leading-relaxed" style={{ color: 'rgba(122,32,32,0.75)' }}>{c}</td>
+                      <td key={j} className="font-lexend text-sm p-4 leading-relaxed" style={{ color: 'rgba(122,32,32,0.75)' }}>{c}</td>
                     ))}
                   </tr>
                 ))}
@@ -294,6 +294,7 @@ export default function CoraModal({ onClose }) {
         </button>
       </div>
 
+      {next}
     </div>
   )
 }

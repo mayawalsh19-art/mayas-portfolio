@@ -203,7 +203,7 @@ function Swatch({ name, hex }) {
   )
 }
 
-export default function SubscriptionGraveyardModal({ onClose }) {
+export default function SubscriptionGraveyardModal({ onClose, next }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -484,6 +484,7 @@ export default function SubscriptionGraveyardModal({ onClose }) {
           <button onClick={onClose} className="gy-btn text-sm font-medium px-6 py-3 rounded-full" style={{ fontFamily: BODY, background: C.bone, color: C.ink, border: `2px solid ${C.bone}` }}>← Back to Work</button>
         </div>
       </section>
+      {next}
     </div>
   )
 }

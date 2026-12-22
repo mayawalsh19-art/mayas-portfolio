@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 const ORANGE = '#f35500'
 
-export default function HellgrimModal({ onClose }) {
+export default function HellgrimModal({ onClose, next }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -40,7 +40,7 @@ export default function HellgrimModal({ onClose }) {
             {['Typeface Design', 'Typography', 'Branding'].map(tag => (
               <span
                 key={tag}
-                className="font-lexend text-xs px-3 py-1 rounded-full"
+                className="font-lexend text-sm px-3 py-1 rounded-full"
                 style={{ backgroundColor: '#fff1e0', color: ORANGE }}
               >
                 {tag}
@@ -110,6 +110,7 @@ export default function HellgrimModal({ onClose }) {
         </button>
       </div>
 
+      {next}
     </div>
   )
 }
