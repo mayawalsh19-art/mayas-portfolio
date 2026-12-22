@@ -48,8 +48,8 @@ const ORDER = [
 // Home page groups. "All" shows FEATURED big and MORE small; the tabs show one kind each.
 const FEATURED = ['keepsake', 'subscription-graveyard', 'ref-drop', 'fan-formation']
 const MORE = ['the-catch', 'weird-mirror', 'credify', 'cora', 'dutch-bros', 'hellgrim', 'wild-fire', 'self-portrait']
-const UIUX = ['keepsake', 'subscription-graveyard', 'ref-drop', 'fan-formation', 'weird-mirror', 'credify', 'cora', 'dutch-bros']
-const GRAPHIC = ['the-catch', 'hellgrim', 'wild-fire', 'self-portrait']
+const UIUX = ['keepsake', 'subscription-graveyard', 'ref-drop', 'fan-formation', 'the-catch', 'weird-mirror', 'credify', 'cora', 'dutch-bros']
+const GRAPHIC = ['hellgrim', 'wild-fire', 'self-portrait']
 const TABS = [['all', 'All'], ['uiux', 'UI/UX Design'], ['graphic', 'Graphic Design']]
 const slugFromPath = () => window.location.pathname.split('/')[1] || ''
 
@@ -419,7 +419,8 @@ export default function FeaturedWork() {
           </div>
         </>
       ) : (
-        <div key={tab} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        // Odd counts (9 UI/UX, 3 graphic) go three across on wide screens so no row is left half empty
+        <div key={tab} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {(tab === 'uiux' ? UIUX : GRAPHIC).map(k => <Fragment key={k}>{cards[k]('lg')}</Fragment>)}
         </div>
       )}
