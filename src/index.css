@@ -334,3 +334,11 @@ html.reveal-ready [data-reveal].is-in { opacity: 1; translate: 0 0; }
 #contact a { transition: transform .2s ease, background-color .2s ease, color .2s ease; }
 #contact a:hover { transform: translateY(-3px); }
 @media (prefers-reduced-motion: reduce) { #about img, #contact a { transition: none; } #about img:hover, #contact a:hover { transform: none; } }
+
+/* Navy band slides up over the sparse bottom strip of the art (about 10% of its height) */
+.hero-band { margin-top: -4.6vw; z-index: 10; }
+.hero-stage .hero-hint { bottom: calc(4.6vw + 16px); }
+@media (max-width: 767px) {
+  .hero-band { margin-top: -28px; }
+  .hero-stage .hero-hint { bottom: 40px; }
+}
