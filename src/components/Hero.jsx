@@ -129,7 +129,7 @@ export default function Hero() {
         )}
       </div>
 
-      <div className="hero-band relative bg-[#334e6f] px-6 md:px-[74.5px] py-8 md:py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div className="hero-band relative bg-[#334e6f] px-6 md:px-[74.5px] py-6 md:py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div className="hero-band-in">
           <p className="font-lexend text-sm md:text-base font-medium text-[#b5cfe0]">Maya Walsh</p>
           <h1 className="font-lexend font-black text-white text-[32px] md:text-[48px] leading-none mt-1">UI/UX Designer</h1>
