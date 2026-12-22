@@ -38,17 +38,15 @@ const ORDER = [
   ['fan-formation', 'Fan Formation', 'A wearable system that syncs crowd energy across a stadium.'],
   ['the-catch', 'The Catch', 'A dating card game with a phone scorekeeper.'],
   ['weird-mirror', 'Weird Mirror', 'A mirror made of sequins that turns you into the Jayhawk.'],
-  ['credify', 'Credify', 'A credit app for young professionals.'],
-  ['cora', 'Cora', 'A health app that helps new and pregnant moms connect.'],
-  ['dutch-bros', 'Dutch Bros App Redesign', 'A heuristic evaluation and redesign of the Dutch Bros app.'],
   ['hellgrim', 'Hellgrim', 'A modular, rule-based typeface.'],
   ['wild-fire', 'Wild Fire', 'Editorial design for a long-form NYT Magazine article.'],
   ['self-portrait', 'Self Portrait', 'A vector self portrait icon.'],
 ]
+// Credify, Cora and Dutch Bros are off the home page (2026-12-22) but their links still work (PROJECTS + vercel.json).
 // Home page groups. "All" shows FEATURED big and MORE small; the tabs show one kind each.
 const FEATURED = ['keepsake', 'subscription-graveyard', 'ref-drop', 'fan-formation']
-const MORE = ['the-catch', 'weird-mirror', 'credify', 'cora', 'dutch-bros', 'hellgrim', 'wild-fire', 'self-portrait']
-const UIUX = ['keepsake', 'subscription-graveyard', 'ref-drop', 'fan-formation', 'the-catch', 'weird-mirror', 'credify', 'cora', 'dutch-bros']
+const MORE = ['the-catch', 'weird-mirror', 'hellgrim', 'wild-fire', 'self-portrait']
+const UIUX = ['keepsake', 'subscription-graveyard', 'ref-drop', 'fan-formation', 'the-catch', 'weird-mirror']
 const GRAPHIC = ['hellgrim', 'wild-fire', 'self-portrait']
 const TABS = [['all', 'All'], ['uiux', 'UI/UX Design'], ['graphic', 'Graphic Design']]
 const slugFromPath = () => window.location.pathname.split('/')[1] || ''
