@@ -304,3 +304,28 @@ html.reveal-ready [data-reveal].is-in { opacity: 1; translate: 0 0; }
 .brand-logo { transition: transform .5s cubic-bezier(.3,1.4,.5,1); }
 .brand-logo:hover { transform: rotate(-12deg) scale(1.06); }
 @media (prefers-reduced-motion: reduce) { .brand-swatch > span:first-child, .brand-logo { transition: none; } }
+
+/* ── Hero: draggable shapes ─────────────────────────────────────────── */
+.hero-stage { height: clamp(300px, min(60vh, 46.57vw), 720px); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hero-canvas { position: absolute; left: 50%; top: 50%; width: max(100%, 760px); aspect-ratio: 1544 / 719; transform: translate(-50%, -50%); }
+.hero-piece { transition: transform .7s cubic-bezier(.3,1.45,.5,1), filter .3s ease; -webkit-user-drag: none; }
+.hero-piece.is-dragging { transition: filter .2s ease; filter: drop-shadow(0 18px 22px rgba(51,78,111,.35)); }
+@keyframes hero-float { 0%, 100% { translate: 0 0 } 50% { translate: 0 -7px } }
+.hero-float { animation: hero-float var(--fs, 6s) ease-in-out var(--fd, 0s) infinite; }
+@keyframes hero-piece-in { from { opacity: 0; scale: .55 } to { opacity: 1; scale: 1 } }
+.hero-piece-in { animation: hero-piece-in .8s cubic-bezier(.3,1.5,.5,1) calc(var(--i, 0) * 55ms) both; }
+@keyframes hero-hint-in { from { opacity: 0; translate: 0 10px } to { opacity: 1; translate: 0 0 } }
+.hero-hint { animation: hero-hint-in .5s ease 1.2s both; }
+@keyframes hero-band-in { from { opacity: 0; translate: 0 18px } to { opacity: 1; translate: 0 0 } }
+.hero-band-in { animation: hero-band-in .8s cubic-bezier(.2,.8,.2,1) .35s both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-float, .hero-piece-in, .hero-hint, .hero-band-in { animation: none; }
+  .hero-piece { transition: none; }
+}
+
+/* Small extras: lifts on the About photo and Contact buttons */
+#about img { transition: transform .5s cubic-bezier(.3,1.4,.5,1); }
+#about img:hover { transform: rotate(-2deg) scale(1.02); }
+#contact a { transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+#contact a:hover { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { #about img, #contact a { transition: none; } #about img:hover, #contact a:hover { transform: none; } }
