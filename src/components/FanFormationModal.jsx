@@ -56,7 +56,7 @@ export default function FanFormationModal({ onClose }) {
       {/* App showcase mockup */}
       <div className="w-full">
         <img
-          src="/fanformation/showcase.png"
+          src="/fanformation/showcase.webp"
           alt="Fan Formation app and wristband showcase"
           draggable={false}
           className="w-full h-auto block"
@@ -67,7 +67,7 @@ export default function FanFormationModal({ onClose }) {
       <div className="w-full bg-white py-10 md:py-14 px-6">
         <div className="max-w-[1032px] mx-auto shadow-[0_4px_32px_rgba(0,0,0,0.12)] rounded-2xl overflow-hidden">
           <img
-            src="/fanformation/poster1.png"
+            src="/fanformation/poster1.webp"
             alt="Fan Formation research, competitive analysis, and user testing"
             draggable={false}
             className="w-full h-auto block"
@@ -79,7 +79,7 @@ export default function FanFormationModal({ onClose }) {
       <div className="w-full bg-white pb-10 md:pb-14 px-6">
         <div className="max-w-[1032px] mx-auto shadow-[0_4px_32px_rgba(0,0,0,0.12)] rounded-2xl overflow-hidden">
           <img
-            src="/fanformation/poster2.png"
+            src="/fanformation/poster2.webp"
             alt="Fan Formation user flow and design system"
             draggable={false}
             className="w-full h-auto block"

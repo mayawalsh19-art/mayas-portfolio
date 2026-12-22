@@ -3,11 +3,11 @@ import { useEffect } from 'react'
 const RED = '#c41b1b'
 
 const SPREADS = [
-  '/wildfire/spread1.png',
-  '/wildfire/spread2.png',
-  '/wildfire/spread3.png',
-  '/wildfire/spread4.png',
-  '/wildfire/spread5.png',
+  '/wildfire/spread1.webp',
+  '/wildfire/spread2.webp',
+  '/wildfire/spread3.webp',
+  '/wildfire/spread4.webp',
+  '/wildfire/spread5.webp',
 ]
 
 export default function WildFireModal({ onClose }) {

@@ -233,7 +233,7 @@ export default function FeaturedWork() {
           onClick={open('fan-formation')}
           desc="Fan Formation is a wearable system that synchronizes crowd energy into a coordinated and inclusive stadium experience.">
           <div className="self-stretch w-full overflow-hidden">
-            <img src="/fanformation/card-two-phones.png" alt="Fan Formation: two phone mockups showing Accessibility Settings and Live Flow" className="card-art w-full h-full object-cover object-top" />
+            <img src="/fanformation/card-two-phones.webp" alt="Fan Formation: two phone mockups showing Accessibility Settings and Live Flow" className="card-art w-full h-full object-cover object-top" />
           </div>
         </Card>
 

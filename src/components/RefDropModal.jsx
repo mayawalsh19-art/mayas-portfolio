@@ -138,7 +138,7 @@ const FEATURES = [
   {
     t: 'Save without leaving the page',
     d: 'Right-click any image and choose Save to moodboard. Or turn on Collect and just click images. Search boxes, menus and icons are left alone, so you can keep searching.',
-    imgs: [['/refdrop/collect-page.jpg', 'Collect mode on a page: the clicked bag outlined in blue, a Saved to Futuristic Fashion No. 13 message and the Collecting bar']],
+    imgs: [['/refdrop/collect-page.webp', 'Collect mode on a page: the clicked bag outlined in blue, a Saved to Futuristic Fashion No. 13 message and the Collecting bar']],
   },
   {
     t: 'A side panel that stays open',
@@ -155,12 +155,12 @@ const FEATURES = [
   {
     t: 'A board ready to show',
     d: 'Every image numbered, with a color palette and sources pulled from what you saved.',
-    imgs: [['/refdrop/board-sheet.jpg', 'The board view: title, palette and sources beside a grid of numbered images']],
+    imgs: [['/refdrop/board-sheet.webp', 'The board view: title, palette and sources beside a grid of numbered images']],
   },
   {
     t: 'Save as PDF',
     d: 'One click makes a moodboard page and a credits page with clickable sources, and saves it to your Desktop.',
-    imgs: [['/refdrop/pdf-moodboard.jpg', 'PDF page one: the moodboard sheet'], ['/refdrop/pdf-credits.jpg', 'PDF page two: numbered credits with sources']],
+    imgs: [['/refdrop/pdf-moodboard.webp', 'PDF page one: the moodboard sheet'], ['/refdrop/pdf-credits.jpg', 'PDF page two: numbered credits with sources']],
   },
 ]
 
@@ -174,7 +174,7 @@ const COMPARE = [
 
 const PROCESS = [
   ['The pitch', 'One feature: save an image with its source, export the credits.', null],
-  ['First direction', 'Archival and Swiss, with one loud orange. Strong, but not mine yet.', ['/refdrop/first-direction-moodboard.jpg', 'The first brand moodboard: archive, Swiss grid and signal orange']],
+  ['First direction', 'Archival and Swiss, with one loud orange. Strong, but not mine yet.', ['/refdrop/first-direction-moodboard.webp', 'The first brand moodboard: archive, Swiss grid and signal orange']],
   ['My own logo', 'A folder holding a drop of water, and a wordmark where the f runs into the D.', 'logo'],
   ['A system from the icon', 'Every color comes from the folder. Courier for anything filed, Hanken Grotesk for the rest.', null],
   ['Testing it for real', 'Using it on real research gave me the side panel, Collect, boards, delete and Save as PDF.', null],
@@ -424,7 +424,7 @@ function CaseStudy({ onClose, onInstall }) {
 
       {/* Hero image, right under the hero like the other case studies */}
       <div className="cs-container pt-12 md:pt-16">
-        <img src="/refdrop/hero-browser.jpg" alt="Chrome with Ref Drop open in the side panel while collecting images from a page" className="w-full block" />
+        <img src="/refdrop/hero-browser.webp" alt="Chrome with Ref Drop open in the side panel while collecting images from a page" className="w-full block" />
         <p className="text-sm mt-4 text-center" style={{ fontFamily: UI, color: MUTED }}>Collect mode: click an image and it lands on your board, source included.</p>
       </div>
 

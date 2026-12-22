@@ -316,7 +316,7 @@ export default function SubscriptionGraveyardModal({ onClose }) {
         </div>
 
         <Reveal as="figure" className="m-0 mt-12">
-          <img src="/graveyard/system-flow.png" alt="The system flow: nine lanes from first launch to cheaper plans and switching" className="w-full rounded-[24px] block" style={{ border: `2px solid ${C.ink}` }} />
+          <img src="/graveyard/system-flow.webp" alt="The system flow: nine lanes from first launch to cheaper plans and switching" className="w-full rounded-[24px] block" style={{ border: `2px solid ${C.ink}` }} />
           <figcaption className="text-sm mt-3" style={{ fontFamily: MONO, color: C.plum }}>The system flow. Each box is tagged with the screen it belongs to.</figcaption>
         </Reveal>
 

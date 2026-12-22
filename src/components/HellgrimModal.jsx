@@ -51,7 +51,7 @@ export default function HellgrimModal({ onClose }) {
       </div>
 
       <div className="flex flex-col items-center" style={{ padding: '1in' }}>
-        <img src="/hellgrim/slide1.png" alt="Hellgrim fire hero"      draggable={false} style={{ width: '100%', height: 'auto', display: 'block', marginBottom: '1in' }} />
+        <img src="/hellgrim/slide1.webp" alt="Hellgrim fire hero"      draggable={false} style={{ width: '100%', height: 'auto', display: 'block', marginBottom: '1in' }} />
         <img src="/hellgrim/slide2.png" alt="Hellgrim glyph showcase" draggable={false} style={{ width: '100%', height: 'auto', display: 'block', marginBottom: '1in' }} />
         <img src="/hellgrim/slide3.png" alt="Hellgrim alphabet"       draggable={false} style={{ width: '100%', height: 'auto', display: 'block' }} />
       </div>

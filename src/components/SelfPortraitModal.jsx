@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 const GREEN = '#6DC96A'
 
-const imgPortrait = "/selfportrait/portrait.png"
+const imgPortrait = "/selfportrait/portrait.webp"
 
 export default function SelfPortraitModal({ onClose }) {
   useEffect(() => {
